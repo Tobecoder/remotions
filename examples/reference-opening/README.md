@@ -1,4 +1,4 @@
-# 原片开头到 6:35.667 · Remotion 分段预览
+# 原片开头到 7:02.700 · Remotion 分段预览
 
 [打开 Studio](http://localhost:3004/01-Opening-Principle)。每段从自己的第 0 秒开始。每段至少 20 秒，超过 20 秒后在完整的讲解或章节节点结束；相邻短镜头合并，保留原有画面和节奏，不用停帧或重复画面凑时长。
 
@@ -18,14 +18,17 @@
 | [12 旁白和 SRT · 配音工具](http://127.0.0.1:3004/12-Narration) | 4:51.1–5:29.233 | 38.133 秒 | 配音工具介绍结束，字幕生成开始前 |
 | [13 生成 SRT 与字幕同步](http://127.0.0.1:3004/13-Srt-Sync) | 5:29.233–5:58.467 | 29.233 秒 | 语音识别工具说明结束，Whisper 出场前 |
 | [14 本地 Whisper 与 SRT 校准](http://127.0.0.1:3004/14-Whisper-Srt) | 5:58.467–6:35.667 | 37.2 秒 | 字幕宽度示例结束，下一张时间线前 |
+| [15 字幕时间戳与制作交接](http://127.0.0.1:3004/15-Subtitle-Timing) | 6:35.667–7:02.700 | 27.033 秒 | 四张素材卡交给 Agent，成片预览展开 |
 
-单段导出示例：
+单段可用以下命令导出。
 
 ```powershell
-node examples/reference-opening/render.mjs --segment 14-Whisper-Srt
+node examples/reference-opening/render.mjs --segment 15-Subtitle-Timing
 ```
 
-用 `--segments` 批量导出以上十三段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Srt-Sync`。原有整片入口仍可使用，例如 `--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Subtitle-Timing`。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+
+第 15 段的动作顺序和时间点见[字幕时间戳与制作交接](SUBTITLE-TIMING-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/subtitle-timing-review/)支持原片和导出并排查看、逐帧和慢放。
 
 新增镜头见[原则性的要求](SCRIPT-PRINCIPLES-SHOTPLAN.md)、[是否逐段规划与章节结尾](SCRIPT-CLOSING-SHOTPLAN.md)和[素材收集与技术可行性](MATERIAL-COLLECTION-SHOTPLAN.md)。
 

@@ -18,11 +18,13 @@ import {AnimationSourcesFilm} from './AnimationSourcesScene';
 import {NarrationFilm} from './NarrationScene';
 import {SrtFilm} from './SrtScene';
 import {WhisperFilm,whisperEndFrame} from './WhisperScene';
+import {SubtitleTimingFilm,subtitleTimingEndFrame} from './SubtitleTimingScene';
 import {ReferenceSegments} from './ReferenceSegments';
 
 registerRoot(()=>(
   <>
     <ReferenceSegments/>
+    <Composition id="Reference-Subtitle-Timing" component={SubtitleTimingFilm} width={1920} height={1080} fps={30} durationInFrames={subtitleTimingEndFrame}/>
     <Composition id="Reference-Whisper" component={WhisperFilm} width={1920} height={1080} fps={30} durationInFrames={whisperEndFrame}/>
     <Composition id="Reference-Srt-Sync" component={SrtFilm} width={1920} height={1080} fps={30} durationInFrames={10754}/>
     <Composition id="Reference-Narration" component={NarrationFilm} width={1920} height={1080} fps={30} durationInFrames={9877}/>

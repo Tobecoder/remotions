@@ -1,4 +1,5 @@
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {CSSProperties} from 'react';
 import {BlurredCollage, ChapterHeading, ExplodedLayers, FanCardDeck, openingState} from '../../packages/animations/src/reference-opening';
 import {SceneThumbnail} from './compositions/SceneThumbnail';
 import {during, mix, openingLayerStartAt, openingMethodCueAt} from '../../packages/animations/src/reference-opening/motion';
@@ -46,9 +47,9 @@ export const ScreenContent=({time}:{time:number})=> {
   return <div style={{position:'relative',width:'100%',height:'100%',background:'#f8f8fc'}}>{moments.map((_,i)=><div key={i} data-screen-frame={i} style={{position:'absolute',inset:0,opacity:Number(i===current)}}><Texture name={`screen-${i}`}/></div>)}</div>;
 };
 
-export const Subtitle=({time,text:override}:{time:number;text?:string})=>{
+export const Subtitle=({time,text:override,style}:{time:number;text?:string;style?:CSSProperties})=>{
   const text=override??(time<openingMethodCueAt?'我上期那条16分钟的讲解视频':time<4.5?'是怎么从脚本到成片的':time<5.8?'这期就拿它来复盘':time<8.6?'继续聊聊用Remotion制作视频的方法':'还有大家关心的Skill推荐');
-  return <div style={{position:'absolute',left:0,right:0,bottom:20,display:'flex',justifyContent:'center'}}><div style={{padding:'5px 12px 6px',borderRadius:4,background:'#2b3241f2',boxShadow:'0 2px 4px #1b233519',color:'#fff',fontSize:15,fontWeight:700,lineHeight:'20px'}}>{text}</div></div>;
+  return <div style={{position:'absolute',left:0,right:0,bottom:20,display:'flex',justifyContent:'center'}}><div style={{padding:'5px 12px 6px',borderRadius:4,background:'#2b3241f2',boxShadow:'0 2px 4px #1b233519',color:'#fff',fontSize:15,fontWeight:700,lineHeight:'20px',...style}}>{text}</div></div>;
 };
 
 const skillNames=['lemo-opuscar','huashu-slides','illustration','handdraw','og-style'];

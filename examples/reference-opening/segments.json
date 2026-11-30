@@ -12,5 +12,6 @@
   {"id":"11-Animation-Sources","endFrame":8733},
   {"id":"12-Narration","endFrame":9877},
   {"id":"13-Srt-Sync","endFrame":10754},
-  {"id":"14-Whisper-Srt","endFrame":11870}
+  {"id":"14-Whisper-Srt","endFrame":11870},
+  {"id":"15-Subtitle-Timing","endFrame":12681}
 ]

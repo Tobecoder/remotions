@@ -21,7 +21,7 @@ npm run dev
 
 此前的 24 项清单尚未完成逐项动作核实，不能作为已确认的复刻清单。见[核实更正记录](docs/reference-effects/README.md)。
 
-最新连续时间线到 6:35.667，覆盖本地 Whisper、脚本校准和字幕宽度示例，停在下一张时间线演示前。场景与素材库共用组件实现，原片观察及分段预览见[参考片开头复原](examples/reference-opening/README.md)。
+最新连续时间线到 7:02.700，覆盖旁白停顿、SRT 时间码同步和素材交给 Agent 后的成片预览。场景与素材库共用组件实现，原片观察及分段预览见[参考片开头复原](examples/reference-opening/README.md)。
 
 ## 检查
 

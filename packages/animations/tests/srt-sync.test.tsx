@@ -5,6 +5,7 @@ import {describe, expect, it, vi} from 'vitest';
 import {NarrationFilm} from '../../../examples/reference-opening/NarrationScene';
 import {SrtFilm} from '../../../examples/reference-opening/SrtScene';
 import {WhisperFilm, whisperStartFrame, whisperEndFrame} from '../../../examples/reference-opening/WhisperScene';
+import {SubtitleTimingFilm, subtitleTimingEndFrame} from '../../../examples/reference-opening/SubtitleTimingScene';
 import {SrtSyncExample} from '../../../examples/reference-opening/compositions/SrtSynchronization';
 import {TranscriptRoutingExample} from '../../../examples/component-examples/transcript-routing/Example';
 import {ScriptCorrectionExample} from '../../../examples/component-examples/script-correction/Example';
@@ -33,6 +34,48 @@ const at = (frame: number) => {
   clock.frame = frame;
   return new DOMParser().parseFromString(renderToStaticMarkup(<SrtFilm/>), 'text/html');
 };
+
+const atTiming = (frame: number) => {
+  clock.frame = frame;
+  return new DOMParser().parseFromString(renderToStaticMarkup(<SubtitleTimingFilm/>), 'text/html');
+};
+
+describe('subtitle timing and handoff', () => {
+  it('appends the segment at the existing Whisper cut and preserves the previous frame', () => {
+    clock.frame = whisperEndFrame - 1;
+    expect(renderToStaticMarkup(<SubtitleTimingFilm/>)).toBe(renderToStaticMarkup(<WhisperFilm/>));
+    expect(segments.at(-1)).toEqual({id: '15-Subtitle-Timing', endFrame: subtitleTimingEndFrame});
+    expect(atTiming(whisperEndFrame).body.textContent).toContain('还有一个小细节');
+  });
+
+  it('opens the pause, shifts the following subtitles, and briefly colors the updated cues', () => {
+    const before = atTiming(12285), synced = atTiming(12375), settled = atTiming(12400);
+    const cue = (shot: Document, number: number) => shot.querySelector(`[data-subtitle-timing-cue="${number}"]`);
+    expect(before.querySelector('[data-subtitle-timing-gap]')).toBeNull();
+    expect(synced.querySelector('[data-subtitle-timing-gap]')?.textContent).toBe('+1.8 s');
+    expect(cue(before, 198)?.getAttribute('transform')).toBe(cue(synced, 198)?.getAttribute('transform'));
+    expect(cue(before, 199)?.getAttribute('transform')).toBe('translate(452 0)');
+    expect(cue(synced, 199)?.getAttribute('transform')).toBe('translate(514.5 0)');
+    expect(cue(before, 199)?.textContent).toContain('07:11,140');
+    expect(cue(settled, 199)?.textContent).toContain('07:11,860');
+    expect(cue(synced, 199)?.querySelector('[data-subtitle-timing-cue-flash]')?.getAttribute('opacity')).toBe('1');
+    expect(cue(settled, 199)?.querySelector('[data-subtitle-timing-cue-flash]')?.getAttribute('opacity')).toBe('0');
+  });
+
+  it('lands the four cards in order, then collects them before the preview plays', () => {
+    const cards = (frame: number) => Array.from(atTiming(frame).querySelectorAll('[data-handoff-card]'), card => card.getAttribute('data-handoff-card'));
+    expect(cards(12517)).toEqual(['脚本']);
+    expect(cards(12538)).toEqual(['脚本', '素材', '配音']);
+    expect(cards(12555)).toEqual(['脚本', '素材', '配音', 'SRT']);
+    expect(cards(12636)).toEqual(['配音', 'SRT']);
+    expect(cards(12652)).toEqual([]);
+    expect(atTiming(12676).querySelector('[data-material-agent-pose]')?.getAttribute('data-material-agent-pose')).toBe('tablet');
+    const last = atTiming(subtitleTimingEndFrame - 1);
+    expect(last.querySelector('[data-material-agent-pose]')?.getAttribute('data-material-agent-pose')).toBe('front');
+    expect(last.querySelector('[data-handoff-video-preview] video')?.getAttribute('src')).toBe('subtitle-timing/tutorial-preview.mp4');
+    expect(last.body.textContent).toContain('其实就可以让Agent制作视频了');
+  });
+});
 
 describe('SRT continuation', () => {
   it('starts at the previous cut and ends before the recommendation', () => {
@@ -148,7 +191,7 @@ describe('Whisper continuation', () => {
   it('preserves the previous cut and hands the recognizer off to the laptop, models, and terminal', () => {
     clock.frame = whisperStartFrame - 1;
     expect(renderToStaticMarkup(<WhisperFilm/>)).toBe(renderToStaticMarkup(<SrtFilm/>));
-    expect(segments.at(-1)).toEqual({id: '14-Whisper-Srt', endFrame: whisperEndFrame});
+    expect(segments[13]).toEqual({id: '14-Whisper-Srt', endFrame: whisperEndFrame});
     expect(whisperEndFrame - whisperStartFrame).toBe(1116);
     expect(atWhisper(10754).querySelector('[data-whisper-outgoing]')).not.toBeNull();
     expect(atWhisper(10763).querySelector('[data-whisper-outgoing]')).toBeNull();
