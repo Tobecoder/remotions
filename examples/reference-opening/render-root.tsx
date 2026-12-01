@@ -19,11 +19,13 @@ import {NarrationFilm} from './NarrationScene';
 import {SrtFilm} from './SrtScene';
 import {WhisperFilm,whisperEndFrame} from './WhisperScene';
 import {SubtitleTimingFilm,subtitleTimingEndFrame} from './SubtitleTimingScene';
+import {SkillDesignFilm,skillDesignEndFrame} from './SkillDesignScene';
 import {ReferenceSegments} from './ReferenceSegments';
 
 registerRoot(()=>(
   <>
     <ReferenceSegments/>
+    <Composition id="Reference-Skill-Design" component={SkillDesignFilm} width={1920} height={1080} fps={30} durationInFrames={skillDesignEndFrame}/>
     <Composition id="Reference-Subtitle-Timing" component={SubtitleTimingFilm} width={1920} height={1080} fps={30} durationInFrames={subtitleTimingEndFrame}/>
     <Composition id="Reference-Whisper" component={WhisperFilm} width={1920} height={1080} fps={30} durationInFrames={whisperEndFrame}/>
     <Composition id="Reference-Srt-Sync" component={SrtFilm} width={1920} height={1080} fps={30} durationInFrames={10754}/>

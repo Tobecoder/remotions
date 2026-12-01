@@ -6,6 +6,7 @@ import {NarrationFilm} from '../../../examples/reference-opening/NarrationScene'
 import {SrtFilm} from '../../../examples/reference-opening/SrtScene';
 import {WhisperFilm, whisperStartFrame, whisperEndFrame} from '../../../examples/reference-opening/WhisperScene';
 import {SubtitleTimingFilm, subtitleTimingEndFrame} from '../../../examples/reference-opening/SubtitleTimingScene';
+import {SkillDesignFilm, skillDesignEndFrame} from '../../../examples/reference-opening/SkillDesignScene';
 import {SrtSyncExample} from '../../../examples/reference-opening/compositions/SrtSynchronization';
 import {TranscriptRoutingExample} from '../../../examples/component-examples/transcript-routing/Example';
 import {ScriptCorrectionExample} from '../../../examples/component-examples/script-correction/Example';
@@ -44,7 +45,7 @@ describe('subtitle timing and handoff', () => {
   it('appends the segment at the existing Whisper cut and preserves the previous frame', () => {
     clock.frame = whisperEndFrame - 1;
     expect(renderToStaticMarkup(<SubtitleTimingFilm/>)).toBe(renderToStaticMarkup(<WhisperFilm/>));
-    expect(segments.at(-1)).toEqual({id: '15-Subtitle-Timing', endFrame: subtitleTimingEndFrame});
+    expect(segments[14]).toEqual({id: '15-Subtitle-Timing', endFrame: subtitleTimingEndFrame});
     expect(atTiming(whisperEndFrame).body.textContent).toContain('还有一个小细节');
   });
 
@@ -74,6 +75,45 @@ describe('subtitle timing and handoff', () => {
     expect(last.querySelector('[data-material-agent-pose]')?.getAttribute('data-material-agent-pose')).toBe('front');
     expect(last.querySelector('[data-handoff-video-preview] video')?.getAttribute('src')).toBe('subtitle-timing/tutorial-preview.mp4');
     expect(last.body.textContent).toContain('其实就可以让Agent制作视频了');
+  });
+});
+
+describe('Skill design continuation', () => {
+  const atSkill = (frame: number) => {
+    clock.frame = frame;
+    return new DOMParser().parseFromString(renderToStaticMarkup(<SkillDesignFilm/>), 'text/html');
+  };
+
+  it('keeps the previous film up to the handoff and plays the previous tutorial in the new window', () => {
+    clock.frame = subtitleTimingEndFrame - 1;
+    expect(renderToStaticMarkup(<SkillDesignFilm/>)).toBe(renderToStaticMarkup(<SubtitleTimingFilm/>));
+    expect(segments.at(-1)).toEqual({id: '16-Skill-Design', endFrame: skillDesignEndFrame});
+    const first = atSkill(subtitleTimingEndFrame);
+    expect(first.body.textContent).toContain('但我知道大家更关心的是');
+    expect(first.querySelector('[data-skill-tutorial-window] video')?.getAttribute('src')).toBe('skill-design/tutorial-recap.mp4');
+    const last = atSkill(skillDesignEndFrame - 1);
+    expect(last.body.textContent).toContain('其他都交给模型来导演规划');
+    expect(last.querySelector('[data-skill-tutorial-window] video')?.getAttribute('src')).toBe('skill-design/tutorial-return.mp4');
+  });
+
+  it('staggers the arc, drops it before the orbit, and alternates flip faces', () => {
+    const arcCount = (frame: number) => atSkill(frame).querySelectorAll('[data-skill-arc-card]').length;
+    expect([12685, 12693, 12725, 12912, 12935].map(arcCount)).toEqual([0, 2, 8, 8, 0]);
+    const before = atSkill(13129), turned = atSkill(13136);
+    expect(before.querySelector('[data-skill-tutorial-window] img')?.getAttribute('src')).toBe('skill-design/tutorial-recap.jpg');
+    expect(turned.querySelector('[data-skill-tutorial-window] img')?.getAttribute('src')).toBe('skill-design/flip-0.jpg');
+    expect(turned.querySelectorAll('[data-skill-flying-card]')).toHaveLength(12);
+    expect(atSkill(13260).querySelector('[data-skill-flying-card]')).toBeNull();
+  });
+
+  it('lets the six tags fall before showing the gray background and type sample', () => {
+    const tags = (frame: number) => atSkill(frame).querySelectorAll('[data-opus-constraint]').length;
+    expect([13285, 13287, 13334, 13382].map(tags)).toEqual([0, 1, 6, 0]);
+    const shiftingTag = atSkill(13360).querySelector<HTMLElement>('[data-opus-constraint="转场 ≤ 0.5 s"]');
+    expect(shiftingTag?.style.transform).not.toBe('translate(307.5px,48.8px) scale(1)');
+    expect(atSkill(13395).querySelector('[data-opus-background]')).not.toBeNull();
+    expect(atSkill(13465).querySelector('[data-opus-type-sample]')).toBeNull();
+    expect(atSkill(13479).querySelector('[data-opus-type-sample]')?.textContent).toContain('Aa 永');
   });
 });
 
