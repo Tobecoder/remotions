@@ -25,7 +25,7 @@ const captions = [
   [14365, '那时间和token成本就消耗太大了'],
 ] as const;
 
-export const PilotFilm = () => {
+export const PilotFilm = ({captionOverrides, stampLabel}: {captionOverrides?: Readonly<Record<number, string>>; stampLabel?: string} = {}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   if (frame < skillDesignEndFrame) return <SkillDesignFilm/>;
@@ -34,14 +34,14 @@ export const PilotFilm = () => {
   let text: string = captions[0][1];
   for (const [start, caption] of captions) {
     if (frame < start) break;
-    text = caption;
+    text = captionOverrides?.[start] ?? caption;
   }
   return <AbsoluteFill style={{background: '#f5f6ef', overflow: 'hidden', fontFamily: '"Microsoft YaHei", "Noto Sans CJK SC", sans-serif'}}>
     <div data-pilot-scene style={{position: 'absolute', width: 800, height: 450, transformOrigin: '0 0', transform: `scale(${width / 800},${height / 450})`}}>
       <div style={{position: 'absolute', inset: 0, filter: 'brightness(.68) contrast(2.9) saturate(.43) brightness(.996)'}}><PaperBackground time={time}/></div>
       {frame < 13578 && <PilotOutgoing frame={frame}/>}
       {frame >= 13575 && <PilotTimeline frame={frame}/>}
-      {frame >= 13752 && frame < 13930 && <TemperatureAndStamp frame={frame}/>}
+      {frame >= 13752 && frame < 13930 && <TemperatureAndStamp frame={frame} stampLabel={stampLabel}/>}
       {frame >= 13943 && frame < 14146 && <PilotPreview frame={frame}/>}
       {frame >= 14199 && <PilotCost frame={frame}/>}
       <div style={{position: 'absolute', left: 94, top: 348, width: 82, height: 4.5, borderRadius: '50%', background: '#252631', filter: 'blur(1.7px)', opacity: .44}}/>

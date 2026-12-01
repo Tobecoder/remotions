@@ -1,23 +1,24 @@
 import {existsSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {describe,expect,it} from 'vitest';
+import segments from '../../../examples/reference-opening/segments.json';
 import {catalog} from './catalog';
-import {getExampleUsage,getMaterialExamples,materialExamples} from './exampleRegistry';
+import {exampleSegments,getExampleUsage,getMaterialExamples,materialExamples} from './exampleRegistry';
 
 const repository=new URL('../../../',import.meta.url);
 const local=(path:string)=>fileURLToPath(new URL(path,repository));
 
 describe('complete example registry',()=>{
   it('links a real material to its original composition, copy settings and usage guide',()=>{
-    expect(materialExamples).toHaveLength(18);
+    expect(materialExamples).toHaveLength(56);
     expect(new Set(materialExamples.map(example=>example.id)).size).toBe(materialExamples.length);
     for(const example of materialExamples){
       expect(example.materialIds.length).toBeGreaterThan(0);
       expect(new Set(example.materialIds).size).toBe(example.materialIds.length);
       for(const materialId of example.materialIds)expect(catalog.some(item=>item.id===materialId)).toBe(true);
       for(const key of ['entry','component','implementation','guide'] as const)expect(existsSync(local(example.source[key]))).toBe(true);
-      const implementation=example.source.implementation.split('/').pop()!.replace(/\.tsx$/,'');
-      expect(readFileSync(local(example.source.component),'utf8')).toContain(`from '../../reference-opening/compositions/${implementation}'`);
+      const implementation=example.source.implementation.replace(/^examples\//,'../../').replace(/\.tsx$/,'');
+      expect(readFileSync(local(example.source.component),'utf8')).toContain(`from '${implementation}'`);
       expect(example.composition.durationInFrames).toBeGreaterThan(example.composition.posterFrame);
       expect(example.composition.posterFrame).toBeGreaterThan(0);
       expect(example.composition.width/example.composition.height).toBe(16/9);
@@ -26,25 +27,60 @@ describe('complete example registry',()=>{
       expect(getExampleUsage(example)).toContain(example.source.exportName);
     }
   });
+  it('covers all seventeen original segments, with forty-six examples from the first fourteen',()=>{
+    const openingSegments=new Set(segments.slice(0,14).map(segment=>segment.id));
+    expect(exampleSegments).toEqual(segments.map(segment=>segment.id));
+    expect(materialExamples.filter(example=>openingSegments.has(example.segment))).toHaveLength(46);
+  });
   it('shares one document explanation across its three standalone actions',()=>{
-    for(const materialId of ['document-window','collapsing-title'] as const){
-      expect(getMaterialExamples(materialId).map(example=>example.id)).toEqual(['script-document-guide']);
-    }
-    expect(getMaterialExamples('highlight-box').map(example=>example.id)).toEqual(['script-document-guide','srt-sync']);
+    expect(getMaterialExamples('collapsing-title').map(example=>example.id)).toEqual(['script-document-guide']);
+    expect(getMaterialExamples('document-window').map(example=>example.id)).toEqual(['script-document-guide','script-material-matching','planning-document-whale-reaction']);
+    expect(getMaterialExamples('highlight-box').map(example=>example.id)).toEqual(['script-document-guide','srt-sync','script-material-matching','skipped-prompt-comparison','subtitle-width-correction','material-window-unlock']);
     expect(getMaterialExamples('progress-row').map(example=>example.id)).toEqual(['progress-row-comparison']);
     expect(getMaterialExamples('card-spotlight').map(example=>example.id)).toEqual(['card-spotlight-return']);
-    expect(getMaterialExamples('content-collapse').map(example=>example.id)).toEqual(['section-collapse','scene-thumbnail','preparation-cards','three-step-flow']);
+    expect(getMaterialExamples('content-collapse').map(example=>example.id)).toEqual([
+      'section-collapse','scene-thumbnail','preparation-cards','three-step-flow','constraint-release-window',
+      'script-material-matching','planning-note-card-handoff',
+      'skipped-prompt-comparison','whisper-model-terminal','agent-material-handoff','skill-card-arc',
+      'opus-constraint-release','pilot-review-confirmation','planning-model-demo-handoff','planning-rules-bookmark',
+      'material-agent-drop','material-window-unlock',
+    ]);
     expect(getMaterialExamples('branching-paths').map(example=>example.id)).toEqual(['section-collapse']);
-    expect(getMaterialExamples('chapter-heading').map(example=>example.id)).toEqual(['scene-thumbnail']);
-    expect(getMaterialExamples('card-entrance').map(example=>example.id)).toEqual(['document-focus-gallery','preparation-cards','three-step-flow','tutorial-walkthrough','resource-credits','srt-sync','transcript-routing']);
+    expect(getMaterialExamples('chapter-heading').map(example=>example.id)).toEqual(['scene-thumbnail','opening-layer-explosion']);
+    expect(getMaterialExamples('card-entrance').map(example=>example.id)).toEqual([
+      'document-focus-gallery','preparation-cards','three-step-flow','tutorial-walkthrough','resource-credits','srt-sync','transcript-routing',
+      'script-material-matching','planning-note-card-handoff','skipped-prompt-comparison','planning-card-count','microphone-tag-scatter',
+      'agent-hops-waveform','whisper-model-terminal','subtitle-width-correction','subtitle-timing-adjustment','agent-material-handoff',
+      'skill-card-arc','skill-window-orbit','opus-constraint-release','pilot-review-confirmation',
+      'planning-rules-bookmark','material-basket-grid-fill','archive-video-window-handoff',
+      'srt-waveform-sentence-timestamps','subtitle-track-overlap',
+      'script-questions-material-wall','stock-gallery-pop-highlight','agent-alpha-reveal','code-versus-model-video',
+      'animation-gallery-independent-playback',
+    ]);
     expect(getMaterialExamples('focus-layer').map(example=>example.id)).toEqual(['document-focus-gallery']);
     expect(getMaterialExamples('agent-pipeline').map(example=>example.id)).toEqual(['preparation-cards']);
     expect(getMaterialExamples('typewriter-comparison').map(example=>example.id)).toEqual(['writing-comparison']);
     expect(getMaterialExamples('text-flip').map(example=>example.id)).toEqual(['script-correction']);
     expect(getMaterialExamples('file-into-container').map(example=>example.id)).toEqual(['material-filing']);
-    expect(getMaterialExamples('drop-card').map(example=>example.id)).toEqual(['drop-cards']);
-    expect(getMaterialExamples('impact-recoil').map(example=>example.id)).toEqual(['impact-recoil']);
-    expect(getMaterialExamples('perspective-panel')).toEqual([]);
+    expect(getMaterialExamples('drop-card').map(example=>example.id)).toEqual(['drop-cards','narration-document-flight']);
+    expect(getMaterialExamples('impact-recoil').map(example=>example.id)).toEqual(['impact-recoil','microphone-tag-scatter']);
+    expect(getMaterialExamples('stamp-impact').map(example=>example.id)).toEqual(['temperature-stamp']);
+    expect(getMaterialExamples('filmstrip-progress').map(example=>example.id)).toEqual([
+      'temperature-stamp','pilot-review-confirmation','render-cost-retry','pilot-filmstrip-first-fill',
+    ]);
+  });
+  it('provides a complete example for every public material',()=>{
+    const withoutExamples=catalog.filter(item=>getMaterialExamples(item.id).length===0);
+    expect(withoutExamples.map(item=>item.id)).toEqual([]);
+    expect(getMaterialExamples('fan-card-deck').map(example=>example.id)).toEqual(['scene-thumbnail']);
+    expect(getMaterialExamples('blurred-collage').map(example=>example.id)).toEqual(['opening-layer-explosion']);
+    expect(getMaterialExamples('perspective-panel').map(example=>example.id)).toEqual([
+      'opening-layer-explosion','subtitle-timing-adjustment',
+    ]);
+    for(const id of ['audio-pulse-badge','chapter-card-row'] as const){
+      expect(getMaterialExamples(id).map(example=>example.id)).toEqual(['chapter-audio-overview']);
+    }
+    expect(getMaterialExamples('rising-curve').map(example=>example.id)).toEqual(['model-capability-rising-curve']);
   });
   it('ships the example preview and guide used by the material card',()=>{
     for(const example of materialExamples)for(const asset of Object.values(example.preview)){

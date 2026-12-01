@@ -1,5 +1,5 @@
 import {Img, OffthreadVideo, Sequence, interpolate, staticFile} from 'remotion';
-import {CardEntrance, ContentCollapse} from '../../../packages/animations/src';
+import {CardEntrance, ContentCollapse, StampImpact} from '../../../packages/animations/src';
 import {clamp, during, mix} from '../../../packages/animations/src/reference-opening/motion';
 
 const ink = '#292c36';
@@ -13,9 +13,9 @@ export const PilotOutgoing = ({frame}: {frame: number}) => <CardEntrance progres
   <Img src={asset(frame < 13569 ? 'outgoing-0.jpg' : 'outgoing-1.jpg')} alt="" style={mediaStyle}/>
 </CardEntrance>;
 
-export const TemperatureAndStamp = ({frame}: {frame: number}) => {
+export const TemperatureAndStamp = ({frame, stampLabel = '一次过'}: {frame: number; stampLabel?: string}) => {
   const heat = clamp((frame - 13754) / 50);
-  const impact = during(frame, 13866, 13875);
+  const impact = clamp((frame - 13866) / 8);
   const retract = 1 - during(frame, 13921, 13930);
   return <>
     <div data-pilot-temperature style={{position: 'absolute', left: 607.5, top: 220.5, opacity: during(frame, 13752, 13765) * retract}}>
@@ -26,11 +26,9 @@ export const TemperatureAndStamp = ({frame}: {frame: number}) => {
       </svg>
       <div style={{position: 'absolute', left: 38, top: 42, color: red, font: `800 28px ${mono}`, whiteSpace: 'nowrap'}}>{(36.5 + 2.1 * heat).toFixed(1)}°</div>
     </div>
-    {frame >= 13866 && <div data-pilot-stamp style={{position: 'absolute', left: 316, top: 234, width: 146, height: 68, display: 'grid', placeItems: 'center',
-      color: '#d54834', border: '3.3px solid #d54834', borderRadius: 7, fontSize: 36, fontWeight: 900,
-      boxSizing: 'border-box', opacity: during(frame, 13866, 13869) * retract,
-      transform: `rotate(-8deg) scale(${1 + .47 * (1 - impact) - .08 * Math.sin(impact * Math.PI)})`,
-    }}>一次过</div>}
+    {frame >= 13866 && <StampImpact data-pilot-stamp x={316} y={234} progress={impact} opacity={during(frame, 13866, 13868) * retract}>
+      {stampLabel}
+    </StampImpact>}
   </>;
 };
 

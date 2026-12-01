@@ -25,7 +25,7 @@ const captions = [
   [13498, '其他都交给模型来导演规划'],
 ] as const;
 
-export const SkillDesignFilm = () => {
+export const SkillDesignFilm = ({captionOverrides}: {captionOverrides?: Readonly<Record<number, string>>} = {}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   if (frame < subtitleTimingEndFrame) return <SubtitleTimingFilm/>;
@@ -35,7 +35,7 @@ export const SkillDesignFilm = () => {
   let text: string = captions[0][1];
   for (const [start, caption] of captions) {
     if (frame < start) break;
-    text = caption;
+    text = captionOverrides?.[start] ?? caption;
   }
   return <AbsoluteFill style={{background: '#f5f6ef', overflow: 'hidden', fontFamily: '"Microsoft YaHei", "Noto Sans CJK SC", sans-serif'}}>
     <div data-skill-design-scene style={{position: 'absolute', width: 800, height: 450, transformOrigin: '0 0', transform: `scale(${width / 800},${height / 450})`}}>

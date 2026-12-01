@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest';
-import {cleanup, fireEvent, render, screen} from '@testing-library/react';
+import {cleanup, fireEvent, render, screen, within} from '@testing-library/react';
 import {App} from './App';
 import {catalog} from './catalog';
 
@@ -28,7 +28,8 @@ describe('classified material library', () => {
     expect(screen.getByTestId('material-count').textContent).toBe(String(catalog.length));
     expect(container.querySelectorAll('[data-material-id]')).toHaveLength(layoutCount);
     expect(screen.getAllByRole('button', {name: /播放预览/})).toHaveLength(layoutCount);
-    expect(screen.queryByText('章节缩略卡')).toBeNull();
+    expect(within(screen.getByRole('tabpanel')).queryByText('章节缩略卡')).toBeNull();
+    expect(screen.getByRole('link',{name:'浏览完整范例'}).getAttribute('href')).toBe('#examples');
     expect(screen.queryByText('截图窗口聚焦')).toBeNull();
     expect(screen.queryByText(/查看原片/)).toBeNull();
   });

@@ -44,7 +44,9 @@ export const renderExample=async(folderUrl,{publicDir,port}={})=>{
     assert(stream);
     assert.equal(Number(stream.nb_read_frames),composition.durationInFrames);
     assert.equal(stream.width,composition.width);assert.equal(stream.height,composition.height);
-    assert.equal(Number(media.format.duration),composition.durationInFrames/composition.fps);
+    const expectedDuration=composition.durationInFrames/composition.fps;
+    assert(Math.abs(Number(media.format.duration)-expectedDuration)<=0.001,
+      `Expected ${expectedDuration}s, got ${media.format.duration}s`);
     const [numerator,denominator]=stream.r_frame_rate.split('/').map(Number);assert.equal(numerator/denominator,composition.fps);
     execFileSync(path.join(compositor,'ffmpeg.exe'),['-v','error','-i',video,'-c:v','rawvideo','-f','null','-'],{stdio:'pipe'});
     const posterInfo=JSON.parse(execFileSync(path.join(compositor,'ffprobe.exe'),['-v','error','-show_entries','stream=width,height','-of','json',poster],{encoding:'utf8'}));

@@ -23,7 +23,11 @@ const captions = [
   [12612, '其实就可以让Agent制作视频了'],
 ] as const;
 
-export const SubtitleTimingFilm = () => {
+export const SubtitleTimingFilm = ({captionOverrides, promptCopy, handoffTitles}: {
+  captionOverrides?: Readonly<Record<number, string>>;
+  promptCopy?: readonly string[];
+  handoffTitles?: readonly string[];
+} = {}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   if (frame < whisperEndFrame) return <WhisperFilm/>;
@@ -35,7 +39,7 @@ export const SubtitleTimingFilm = () => {
   let subtitle: string = captions[0][1];
   for (const [start, text] of captions) {
     if (frame < start) break;
-    subtitle = text;
+    subtitle = captionOverrides?.[start] ?? text;
   }
   return <AbsoluteFill style={{background: '#f5f6ef', overflow: 'hidden', fontFamily: '"Microsoft YaHei", "Noto Sans CJK SC", sans-serif'}}>
     <div data-subtitle-timing-scene style={{position: 'absolute', width: 800, height: 450, transformOrigin: '0 0', transform: `scale(${width / 800},${height / 450})`}}>
@@ -43,9 +47,9 @@ export const SubtitleTimingFilm = () => {
         <PaperBackground time={time}/>
       </div>
       {outgoing > 0 && <div style={{position: 'absolute', inset: 0, opacity: outgoing}}><WhisperPrompt frame={whisperEndFrame - 1}/></div>}
-      {frame < 12477 && <SubtitleTiming frame={frame}/>}
+      {frame < 12477 && <SubtitleTiming frame={frame} promptCopy={promptCopy}/>}
       {frame >= 12467 && frame < 12499 && <ProductionChapter frame={frame}/>}
-      {frame >= 12506 && <VideoPreparationHandoff frame={frame}/>}
+      {frame >= 12506 && <VideoPreparationHandoff frame={frame} titles={handoffTitles}/>}
       <div style={{position: 'absolute', inset: 0, transform: 'translate3d(0, -1.6px, 0)', opacity: subtitleOpacity}}>
         <Subtitle time={time} text={subtitle} style={{fontSize: 17, borderRadius: 6}}/>
       </div>

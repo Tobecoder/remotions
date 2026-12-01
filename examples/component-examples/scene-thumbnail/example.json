@@ -1,6 +1,6 @@
 {
   "id": "scene-thumbnail",
-  "materialIds": ["content-collapse", "chapter-heading"],
+  "materialIds": ["content-collapse", "chapter-heading", "fan-card-deck"],
   "name": "章节缩略卡",
   "description": "上一节插图连续缩入底部卡片，标题同步切换，下一节内容随后展开。",
   "useCases": ["章节衔接", "上一节内容回顾", "连续教程的段落切换"],

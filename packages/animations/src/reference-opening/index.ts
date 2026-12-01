@@ -57,6 +57,8 @@ export {DropCard} from './DropCard';
 export type {DropCardProps} from './DropCard';
 export {ImpactRecoil} from './ImpactRecoil';
 export type {ImpactRecoilProps} from './ImpactRecoil';
+export {StampImpact} from './StampImpact';
+export type {StampImpactProps} from './StampImpact';
 export {TextFlip} from './TextFlip';
 export type {TextFlipProps} from './TextFlip';
 export {FocusLayer} from './FocusLayer';

@@ -1,0 +1,935 @@
+[
+  {
+    "id": "opening-layer-explosion",
+    "segment": "01-Opening-Principle",
+    "startFrame": 57,
+    "endFrame": 255,
+    "posterFrame": 142,
+    "materialIds": [
+      "exploded-layers",
+      "perspective-panel",
+      "blurred-collage",
+      "chapter-heading"
+    ],
+    "name": "片头制作方法与透视分层",
+    "description": "背景虚化拼贴向左下漂移并淡出，正面教程窗口转成斜视，素材、配音、字幕和动画的纸层逐层展开。",
+    "useCases": [
+      "制作流程片头",
+      "分层讲解"
+    ],
+    "replaceable": [
+      "章节标题、窗口内容、图层素材、拼贴图片和纸底"
+    ],
+    "preserve": [
+      "拼贴漂移淡出后仍保留纸底",
+      "正面转斜视后依次展开",
+      "保持各层间隔和出场顺序"
+    ]
+  },
+  {
+    "id": "reticle-constraint-switches",
+    "segment": "02-Principles-Preparation",
+    "startFrame": 750,
+    "endFrame": 1007,
+    "posterFrame": 200,
+    "materialIds": [
+      "target-reticle",
+      "constraint-switches"
+    ],
+    "name": "靶心归位与约束开关",
+    "description": "偏心黑点先落下，橙色准星再归位。画面移到左侧后，右边两个约束依次划掉并关闭。",
+    "useCases": [
+      "演示先试后调",
+      "比较保留或关闭的选项"
+    ],
+    "replaceable": [
+      "靶面图示、开关文案"
+    ],
+    "preserve": [
+      "先落点再瞄准",
+      "两项依次关闭"
+    ]
+  },
+  {
+    "id": "tether-pullback",
+    "segment": "02-Principles-Preparation",
+    "startFrame": 1007,
+    "endFrame": 1124,
+    "posterFrame": 81,
+    "materialIds": [
+      "tethered-motion"
+    ],
+    "name": "角色被绳索拦住并回拉",
+    "description": "角色先向右跑，绳子绷紧后停下，转为撑住姿势，再被慢慢往回拉。",
+    "useCases": [
+      "演示约束与反馈",
+      "角色动作"
+    ],
+    "replaceable": [
+      "角色跑步、撑住和回拉姿态"
+    ],
+    "preserve": [
+      "先拉停并保持停顿",
+      "回拉方向与原路线相反"
+    ]
+  },
+  {
+    "id": "constraint-release-window",
+    "segment": "02-Principles-Preparation",
+    "startFrame": 1370,
+    "endFrame": 1540,
+    "posterFrame": 117,
+    "materialIds": [
+      "constraint-release",
+      "content-collapse"
+    ],
+    "name": "限制标签掉落，窗口显现并放大",
+    "description": "窗口周围的标签逐个落下，画面显现并放大，「惊喜」标签出现，最后整组缩进顶部第 2 条摘要。",
+    "useCases": [
+      "揭示结果",
+      "解除前置规则"
+    ],
+    "replaceable": [
+      "窗口媒体、限制标签、结果文案、顶部摘要"
+    ],
+    "preserve": [
+      "标签逐张掉落",
+      "窗口先显现内容再放大",
+      "标题、窗口和短标签一起缩进顶部第 2 条"
+    ]
+  },
+  {
+    "id": "script-material-matching",
+    "segment": "04-Material-Notes",
+    "startFrame": 3345,
+    "endFrame": 3870,
+    "posterFrame": 337,
+    "materialIds": [
+      "document-window",
+      "card-entrance",
+      "highlight-box",
+      "content-collapse"
+    ],
+    "name": "脚本与素材连线确认",
+    "description": "文档与素材网格并列，匹配连线与确认勾错峰显现。整组归入第 1 条摘要后，第 2 个编号亮橙，下一问标题完整浮出。",
+    "useCases": [
+      "脚本审核",
+      "说明 Agent 如何匹配素材"
+    ],
+    "replaceable": [
+      "脚本段落、素材文件名、缩略图、摘要与下一问标题"
+    ],
+    "preserve": [
+      "文档与素材相对位置",
+      "连线和确认勾错峰",
+      "先归档第一问，再亮起第 2 个编号并显示标题"
+    ]
+  },
+  {
+    "id": "planning-note-card-handoff",
+    "segment": "05-Planning-Pitfalls",
+    "startFrame": 3870,
+    "endFrame": 4020,
+    "posterFrame": 83,
+    "materialIds": [
+      "card-entrance",
+      "content-collapse"
+    ],
+    "name": "三张备注文档高亮与归位",
+    "description": "文档依次浮入前景，高亮备注，再缩向两侧。最后一张独立承接后续模型对照。",
+    "useCases": [
+      "展示多份文档",
+      "切换前后案例"
+    ],
+    "replaceable": [
+      "文档内容与备注文案"
+    ],
+    "preserve": [
+      "展示、高亮、缩回的先后",
+      "前一张返回时保留下一张前景"
+    ]
+  },
+  {
+    "id": "skipped-prompt-comparison",
+    "segment": "05-Planning-Pitfalls",
+    "startFrame": 4191,
+    "endFrame": 4590,
+    "posterFrame": 338,
+    "materialIds": [
+      "card-entrance",
+      "content-collapse",
+      "highlight-box"
+    ],
+    "name": "提示卡收拢与终端对照",
+    "description": "两张提示卡依次浮入并收向左边，虚线连到右边的终端；再转到带红框的文件结果。",
+    "useCases": [
+      "提示词执行结果对照",
+      "展示终端与输出"
+    ],
+    "replaceable": [
+      "提示词、终端文本、文件列表"
+    ],
+    "preserve": [
+      "两张卡先后就位",
+      "虚线连入终端后切到输出"
+    ]
+  },
+  {
+    "id": "planning-card-count",
+    "segment": "06-Planning-Conclusion",
+    "startFrame": 4785,
+    "endFrame": 4972,
+    "posterFrame": 110,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "镜头卡铺开与计数",
+    "description": "多列镜头卡错峰铺开，右上数字逐步累计，随后中间叠上结论。",
+    "useCases": [
+      "展示镜头规模",
+      "数字与缩略图联动"
+    ],
+    "replaceable": [
+      "缩略图、计数上限、结论文案"
+    ],
+    "preserve": [
+      "镜头卡错峰出现",
+      "结论在计数快结束时盖上"
+    ]
+  },
+  {
+    "id": "microphone-tag-scatter",
+    "segment": "12-Narration",
+    "startFrame": 8839,
+    "endFrame": 9012,
+    "posterFrame": 140,
+    "materialIds": [
+      "card-entrance",
+      "impact-recoil"
+    ],
+    "name": "标签描边、散开与话筒抖动",
+    "description": "提问标签先后出现，「是不是 TTS？」的边缘短暂亮红。话筒绕底座来回抖动，最后标签分道散开。",
+    "useCases": [
+      "问题卡聚拢与退场",
+      "道具被触发后的回摆"
+    ],
+    "replaceable": [
+      "标签文案、色点、话筒插图"
+    ],
+    "preserve": [
+      "边缘先亮",
+      "话筒绕底座摆动",
+      "标签沿原方向散开"
+    ]
+  },
+  {
+    "id": "agent-hops-waveform",
+    "segment": "12-Narration",
+    "startFrame": 9013,
+    "endFrame": 9314,
+    "posterFrame": 235,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "吉祥物连跳与波形变绿",
+    "description": "灰色波形从左到右展开，降噪、均衡和压缩面板依次进入。Agent 从右往左连跳，脚落地时短暂压缩，接近话筒后输出波形变绿。",
+    "useCases": [
+      "角色出场",
+      "展示处理完成状态"
+    ],
+    "replaceable": [
+      "角色姿态素材、波形颜色、处理标签"
+    ],
+    "preserve": [
+      "先展开原始波形，再错峰叠入三个处理面板",
+      "分开每次起跳与落地",
+      "保持影子贴地和最后一跳"
+    ]
+  },
+  {
+    "id": "narration-document-flight",
+    "segment": "12-Narration",
+    "startFrame": 9580,
+    "endFrame": 9877,
+    "posterFrame": 146,
+    "materialIds": [
+      "drop-card"
+    ],
+    "name": "音色描述与文档飞入 Agent",
+    "description": "中间卡片放大并逐字显示音色描述，三份文档掠起并收向 Agent。最后工具卡从左到右翻出，Agent 向左离场。",
+    "useCases": [
+      "展示输入生成",
+      "归拢多张资料"
+    ],
+    "replaceable": [
+      "音色文案、工具卡内容、文档插图"
+    ],
+    "preserve": [
+      "先强调中卡再复位",
+      "文档先掠起后沿原方向收向 Agent",
+      "工具卡从左到右翻出，连线和话筒随后淡去"
+    ]
+  },
+  {
+    "id": "whisper-model-terminal",
+    "segment": "14-Whisper-Srt",
+    "startFrame": 10754,
+    "endFrame": 11466,
+    "posterFrame": 339,
+    "materialIds": [
+      "card-entrance",
+      "content-collapse"
+    ],
+    "name": "Whisper 笔记本、模型表与终端交接",
+    "description": "笔记本缩向左侧，右边先后出现模型表和终端。随后提示词逐条显现，亮出脚本校准要求，再缩到左上。",
+    "useCases": [
+      "演示安装或配置",
+      "分阶段展示操作界面"
+    ],
+    "replaceable": [
+      "模型表、终端文本、波形内容、提示词"
+    ],
+    "preserve": [
+      "笔记本先出场并缩向左侧",
+      "模型表到终端之间保留重叠",
+      "提示词逐条出现，强调校准要求后缩到左上"
+    ]
+  },
+  {
+    "id": "subtitle-width-correction",
+    "segment": "14-Whisper-Srt",
+    "startFrame": 11700,
+    "endFrame": 11870,
+    "posterFrame": 137,
+    "materialIds": [
+      "card-entrance",
+      "highlight-box"
+    ],
+    "name": "字幕宽度与双行校正",
+    "description": "提示词补亮文字宽度要求，右侧红框标出双行字幕，再恢复为单行。",
+    "useCases": [
+      "演示字幕排版",
+      "检查文案长度"
+    ],
+    "replaceable": [
+      "提示词、SRT 行、内嵌视频画面"
+    ],
+    "preserve": [
+      "先出现双行并标红",
+      "校正后回到单行"
+    ]
+  },
+  {
+    "id": "subtitle-timing-adjustment",
+    "segment": "15-Subtitle-Timing",
+    "startFrame": 12158,
+    "endFrame": 12499,
+    "posterFrame": 217,
+    "materialIds": [
+      "card-entrance",
+      "perspective-panel"
+    ],
+    "name": "插入停顿 · 三轨同步",
+    "description": "提示词出现后，配音、字幕和动画一起右移，更新的时间码与字幕条短暂变绿，最后叠化到「制作视频和 Skill」透视章节页。",
+    "useCases": [
+      "旁白节奏调整",
+      "SRT 时间轴核对"
+    ],
+    "replaceable": [
+      "提示词三行文案",
+      "底部字幕",
+      "章节标题与透视页素材"
+    ],
+    "preserve": [
+      "先展示重叠，再插入停顿",
+      "三轨一起后移，更新时间码后短暂亮绿",
+      "时间线和透视章节页短暂叠化"
+    ]
+  },
+  {
+    "id": "agent-material-handoff",
+    "segment": "15-Subtitle-Timing",
+    "startFrame": 12501,
+    "endFrame": 12681,
+    "posterFrame": 119,
+    "materialIds": [
+      "card-entrance",
+      "content-collapse"
+    ],
+    "name": "四张素材卡交给 Agent",
+    "description": "Agent 跳入，脚本、素材、配音和 SRT 依次落下，再逐张收向平板，成片窗口从右上方打开。",
+    "useCases": [
+      "介绍制作素材",
+      "展示输入到成片"
+    ],
+    "replaceable": [
+      "四张卡的标题与插图",
+      "成片窗口内的画面",
+      "底部字幕"
+    ],
+    "preserve": [
+      "错峰落下、停留和逐张收卡",
+      "最后展开输出窗口"
+    ]
+  },
+  {
+    "id": "skill-card-arc",
+    "segment": "16-Skill-Design",
+    "startFrame": 12681,
+    "endFrame": 12935,
+    "posterFrame": 48,
+    "materialIds": [
+      "card-entrance",
+      "content-collapse"
+    ],
+    "name": "示例小卡成弧与下坠",
+    "description": "八张示例卡依次错峰出场，在教程窗口左侧排成弧形，再转动、下坠并交接给 Remotion 图标。",
+    "useCases": [
+      "并列展示多种样式",
+      "收束示例列表"
+    ],
+    "replaceable": [
+      "八张小卡的缩略图",
+      "底部字幕"
+    ],
+    "preserve": [
+      "由左下向右接续成弧",
+      "下坠的先后顺序与图标出现时机"
+    ]
+  },
+  {
+    "id": "skill-window-orbit",
+    "segment": "16-Skill-Design",
+    "startFrame": 13119,
+    "endFrame": 13260,
+    "posterFrame": 23,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "窗口翻转与绕窗飞卡",
+    "description": "大窗口转到侧面时换页，示例和素材卡从四周飞过。",
+    "useCases": [
+      "快速切换多张页面",
+      "演示过度转场"
+    ],
+    "replaceable": [
+      "窗口里的七张页面",
+      "围绕窗口的小卡图片",
+      "底部字幕"
+    ],
+    "preserve": [
+      "窗口到侧面时再换页",
+      "飞卡从外围经过，保留中间阅读区"
+    ]
+  },
+  {
+    "id": "opus-constraint-release",
+    "segment": "16-Skill-Design",
+    "startFrame": 13260,
+    "endFrame": 13566,
+    "posterFrame": 74,
+    "materialIds": [
+      "card-entrance",
+      "content-collapse"
+    ],
+    "name": "六条约束松脱",
+    "description": "六个限制标签逐一松脱下落。右侧接着展示背景和字体样张，Agent 拿起平板，右侧教程窗口重新出现。",
+    "useCases": [
+      "解释规则和限制",
+      "对比取舍前后"
+    ],
+    "replaceable": [
+      "主卡标题与六条标签",
+      "背景图、字体样张和教程窗口内容",
+      "底部字幕"
+    ],
+    "preserve": [
+      "连接后再松脱",
+      "标签向下离场，主卡原位停留",
+      "Agent 拿起平板后，再由教程窗口接回"
+    ]
+  },
+  {
+    "id": "temperature-stamp",
+    "segment": "17-Pilot-First",
+    "startFrame": 13752,
+    "endFrame": 13922,
+    "posterFrame": 122,
+    "materialIds": [
+      "stamp-impact",
+      "filmstrip-progress"
+    ],
+    "name": "温度计升温与盖章",
+    "description": "温度计从 36.5° 升到 38.6°，红色印章压下、轻微缩过头并回弹。",
+    "useCases": [
+      "确认结果",
+      "为时序讲解加结论"
+    ],
+    "replaceable": [
+      "印章文字",
+      "温度范围与单位",
+      "底部字幕"
+    ],
+    "preserve": [
+      "先升温再盖章",
+      "落点固定，短暂压缩后回到原尺寸"
+    ]
+  },
+  {
+    "id": "pilot-review-confirmation",
+    "segment": "17-Pilot-First",
+    "startFrame": 13922,
+    "endFrame": 14195,
+    "posterFrame": 195,
+    "materialIds": [
+      "card-entrance",
+      "content-collapse",
+      "filmstrip-progress"
+    ],
+    "name": "样片放大、确认与回收",
+    "description": "样片从缩略图时间轴放大，风格和动画分别亮勾，两个滑块调整后，样片缩回时间轴。",
+    "useCases": [
+      "样片验收",
+      "确认设计和修改项"
+    ],
+    "replaceable": [
+      "缩略图与样片媒体",
+      "底部字幕"
+    ],
+    "preserve": [
+      "同一个窗口由首张缩略图放大和缩回",
+      "先确认风格和动画，再显示调整"
+    ]
+  },
+  {
+    "id": "render-cost-retry",
+    "segment": "17-Pilot-First",
+    "startFrame": 14195,
+    "endFrame": 14438,
+    "posterFrame": 148,
+    "materialIds": [
+      "filmstrip-progress"
+    ],
+    "name": "时间轴回退，成本继续累计",
+    "description": "缩略图带斜落退出，进度从头填充，时钟和 token 数字继续累计。",
+    "useCases": [
+      "可视化返工成本",
+      "解释连续计数"
+    ],
+    "replaceable": [
+      "缩略图、起止时间",
+      "token 数值和文案",
+      "底部字幕"
+    ],
+    "preserve": [
+      "轨道回退与计数独立",
+      "成本上升后数字变红"
+    ]
+  },
+  {
+    "id": "chapter-audio-overview",
+    "segment": "01-Opening-Principle",
+    "startFrame": 296,
+    "endFrame": 399,
+    "posterFrame": 86,
+    "materialIds": [
+      "audio-pulse-badge",
+      "chapter-card-row"
+    ],
+    "name": "音效徽章归位与三卡目录",
+    "description": "音效徽章及扩散圆环入场，缩入第三张章节卡，三张缩略卡随后放大并排。",
+    "useCases": [
+      "章节总览",
+      "将章节画面收成目录"
+    ],
+    "replaceable": [
+      "三章标题与缩略插图",
+      "音效徽章内容"
+    ],
+    "preserve": [
+      "徽章先缩入第三张卡，再让三卡整体上移",
+      "保持缩略图在卡内的对齐"
+    ]
+  },
+  {
+    "id": "model-capability-rising-curve",
+    "segment": "02-Principles-Preparation",
+    "startFrame": 1116,
+    "endFrame": 1199,
+    "posterFrame": 56,
+    "materialIds": [
+      "rising-curve"
+    ],
+    "name": "趋势曲线与面积同步展开",
+    "description": "橙色端点沿曲线上移，线条与下方浅色面积同步揭开。",
+    "useCases": [
+      "趋势示意",
+      "能力变化讲解"
+    ],
+    "replaceable": [
+      "趋势标题与副标签",
+      "曲线和面积的共用颜色"
+    ],
+    "preserve": [
+      "端点贴住曲线",
+      "填色与线条沿同一方向同步揭示"
+    ]
+  },
+  {
+    "id": "planning-model-demo-handoff",
+    "segment": "05-Planning-Pitfalls",
+    "startFrame": 4020,
+    "endFrame": 4185,
+    "posterFrame": 106,
+    "materialIds": [
+      "content-collapse"
+    ],
+    "name": "备注文档缩移与模型演示连线",
+    "description": "原文档缩到左侧，右侧出现演示窗口，虚线连起两者，三个模型标签依次亮起。",
+    "useCases": [
+      "将脚本备注对应到成片",
+      "展示文档与演示的关系"
+    ],
+    "replaceable": [
+      "文档、高亮备注、视频和模型标签"
+    ],
+    "preserve": [
+      "保留同一张文档的缩移",
+      "先开右侧窗口，再连线和显示标签"
+    ]
+  },
+  {
+    "id": "planning-rules-bookmark",
+    "segment": "05-Planning-Pitfalls",
+    "startFrame": 4590,
+    "endFrame": 4785,
+    "posterFrame": 157,
+    "materialIds": [
+      "card-entrance",
+      "content-collapse"
+    ],
+    "name": "规则文档逐条显示并缩成摘要",
+    "description": "深色 AGENTS.md 面板浮入，规则逐条显示，随后标题和面板一起缩进顶部编号，再换成摘要。",
+    "useCases": [
+      "规则说明",
+      "把长内容收进章节点"
+    ],
+    "replaceable": [
+      "文档名、逐条规则与摘要文字"
+    ],
+    "preserve": [
+      "每条规则错峰显示",
+      "标题和面板共用同一次收拢"
+    ]
+  },
+  {
+    "id": "material-agent-drop",
+    "segment": "07-Material-Collection",
+    "startFrame": 5544,
+    "endFrame": 5610,
+    "posterFrame": 24,
+    "materialIds": [
+      "content-collapse"
+    ],
+    "name": "吉祥物从上方落地回弹",
+    "description": "素材墙推近时，吉祥物从画外加速下落；着地压扁后轻弹，影子留在地面。",
+    "useCases": [
+      "角色入场",
+      "有重量感的落地"
+    ],
+    "replaceable": [
+      "角色素材",
+      "背景素材墙"
+    ],
+    "preserve": [
+      "先加速下落，再落地压缩和回弹",
+      "影子保持在地面"
+    ]
+  },
+  {
+    "id": "material-window-unlock",
+    "segment": "07-Material-Collection",
+    "startFrame": 5790,
+    "endFrame": 6090,
+    "posterFrame": 197,
+    "materialIds": [
+      "content-collapse",
+      "highlight-box"
+    ],
+    "name": "MCP 接入与三窗口依次解锁",
+    "description": "三个带锁窗口从右进场，MCP 插头落下，三个锁分别打开并退出，最后窗口出现绿框。",
+    "useCases": [
+      "演示权限开通",
+      "展示多个工具连接状态"
+    ],
+    "replaceable": [
+      "三张窗口内容与工具标签",
+      "结论和描边颜色"
+    ],
+    "preserve": [
+      "中、右、左的开锁顺序",
+      "开锁后短停再消失，最后统一亮边"
+    ]
+  },
+  {
+    "id": "material-basket-grid-fill",
+    "segment": "08-Material-Quality",
+    "startFrame": 6159,
+    "endFrame": 6372,
+    "posterFrame": 195,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "素材出篮入格与鼠标补位",
+    "description": "待筛素材叠入再翻出，篮中的五张素材错峰飞进虚线网格，鼠标依次补齐剩余三格。",
+    "useCases": [
+      "素材筛选",
+      "由自动整理过渡到人工补齐"
+    ],
+    "replaceable": [
+      "自动收集图、手动补图和素材名",
+      "篮子与网格内容"
+    ],
+    "preserve": [
+      "篮中卡片先飞入网格",
+      "鼠标只补剩余空格"
+    ]
+  },
+  {
+    "id": "archive-video-window-handoff",
+    "segment": "08-Material-Quality",
+    "startFrame": 6549,
+    "endFrame": 6706,
+    "posterFrame": 135,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "大视频缩小与四窗错峰接力",
+    "description": "大视频边播边缩向左，右侧四张窗口错峰出现并各自播放，最后出现「都是老演员了」徽章。",
+    "useCases": [
+      "回顾旧内容",
+      "同屏展示并行片段"
+    ],
+    "replaceable": [
+      "主视频、四段旧视频与徽章文字"
+    ],
+    "preserve": [
+      "缩小过程中右侧窗口开始入场",
+      "五个窗口各自保持播放"
+    ]
+  },
+  {
+    "id": "srt-waveform-sentence-timestamps",
+    "segment": "13-Srt-Sync",
+    "startFrame": 9877,
+    "endFrame": 10077,
+    "posterFrame": 167,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "波形逐句框选与时间戳浮现",
+    "description": "播放头把波形扫成红色，三段波形和对应句卡依次显现，随后补出各自的起止时间戳。",
+    "useCases": [
+      "演示语音转字幕",
+      "解释句级时间戳"
+    ],
+    "replaceable": [
+      "波形、句卡文案与起止时间码"
+    ],
+    "preserve": [
+      "波形框与下方句卡一一对应",
+      "按先框选、再出时间码的节奏"
+    ]
+  },
+  {
+    "id": "subtitle-track-overlap",
+    "segment": "15-Subtitle-Timing",
+    "startFrame": 11906,
+    "endFrame": 12220,
+    "posterFrame": 175,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "播放头重播与动画轨道冲突",
+    "description": "播放头重复经过章节边界，动画块向右越界，重叠段闪红并出现向内箭头，最后切入调整提示。",
+    "useCases": [
+      "说明动画时长冲突",
+      "演示时间线超出章节边界"
+    ],
+    "replaceable": [
+      "轨道标签、字幕时间码、提示词"
+    ],
+    "preserve": [
+      "保留播放头回跳",
+      "动画延长后再让重叠区变红，最后显现调整提示"
+    ]
+  },
+  {
+    "id": "script-questions-material-wall",
+    "segment": "04-Material-Notes",
+    "startFrame": 2880,
+    "endFrame": 3345,
+    "posterFrame": 254,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "两张提问卡与素材墙展开",
+    "description": "两张提问卡依次浮入，卡内的缩略图和步骤错峰显现；随后提问卡淡出，交接给铺开的截图与录屏网格。",
+    "useCases": [
+      "引出两个相关问题",
+      "展示参考素材集合"
+    ],
+    "replaceable": [
+      "两条问题与卡内示意",
+      "截图和录屏缩略图"
+    ],
+    "preserve": [
+      "第二张卡晚于第一张进入",
+      "提问卡淡出时素材墙开始接入"
+    ]
+  },
+  {
+    "id": "planning-document-whale-reaction",
+    "segment": "06-Planning-Conclusion",
+    "startFrame": 4967,
+    "endFrame": 5263,
+    "posterFrame": 205,
+    "materialIds": [
+      "document-window"
+    ],
+    "name": "长规划文档滚动与鲸鱼反应",
+    "description": "左侧先说明让 AI 规划再人工确认，右侧长文档持续上滚，随后联动出现气泡、头晕鲸鱼和吐槽徽章。",
+    "useCases": [
+      "展示长文档的阅读负担",
+      "给文档讲解加角色反馈"
+    ],
+    "replaceable": [
+      "规划文档与左侧文案",
+      "鲸鱼插图、气泡和徽章文字"
+    ],
+    "preserve": [
+      "先滚动文档，再出现角色反应",
+      "角色和气泡出现时继续滚动"
+    ]
+  },
+  {
+    "id": "stock-gallery-pop-highlight",
+    "segment": "09-Green-Screen",
+    "startFrame": 6706,
+    "endFrame": 6797,
+    "posterFrame": 81,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "五张素材卡错峰弹出与红边强调",
+    "description": "五张方形素材卡从左到右缩放弹出，稍过最终尺寸再归位；短暂停留后第四张亮起红色描边。",
+    "useCases": [
+      "展示常用素材",
+      "从一组素材中引出重点"
+    ],
+    "replaceable": [
+      "五张等比例素材图",
+      "标题和需要强调的卡片"
+    ],
+    "preserve": [
+      "保留相邻卡的出场时间差",
+      "全部落稳后再强调目标卡"
+    ]
+  },
+  {
+    "id": "agent-alpha-reveal",
+    "segment": "09-Green-Screen",
+    "startFrame": 7260,
+    "endFrame": 7333,
+    "posterFrame": 57,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "方法 A 大窗与透明底横向揭示",
+    "description": "角落的三步摘要继续播放，方法 A 卡入场，右侧大窗显现，窗内绿幕从左到右切换成透明底棋盘格。",
+    "useCases": [
+      "展示自动抠像结果",
+      "对比处理前后"
+    ],
+    "replaceable": [
+      "方法与结果文案",
+      "右侧带横向切换的示例视频"
+    ],
+    "preserve": [
+      "保留角落小窗的播放",
+      "大窗显现后在同一窗口内横向揭示处理结果"
+    ]
+  },
+  {
+    "id": "code-versus-model-video",
+    "segment": "11-Animation-Sources",
+    "startFrame": 8053,
+    "endFrame": 8241,
+    "posterFrame": 151,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "代码玩偶与模型视频交接",
+    "description": "提问出现后，左侧代码玩偶卡先浮入；右侧模型视频卡随后接入，代码卡同步降低对比，两个示例同屏比较。",
+    "useCases": [
+      "对比两种制作方式",
+      "从方案 A 交接到方案 B"
+    ],
+    "replaceable": [
+      "比较标题和两张卡的说明",
+      "左侧程序动画、右侧演示视频"
+    ],
+    "preserve": [
+      "代码卡先出场并留出停顿",
+      "右侧开始播放时左侧淡化并保留"
+    ]
+  },
+  {
+    "id": "animation-gallery-independent-playback",
+    "segment": "11-Animation-Sources",
+    "startFrame": 8549,
+    "endFrame": 8733,
+    "posterFrame": 119,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "三张展示卡错峰入场与独立播放",
+    "description": "三张白色展示卡由左向右错峰浮入，视频稍后才显现。三个窗口分别按自己的时间继续播放。",
+    "useCases": [
+      "陈列动画素材",
+      "同时展示多个短片"
+    ],
+    "replaceable": [
+      "标题、三段视频及角标"
+    ],
+    "preserve": [
+      "先显现卡面，再显示卡内视频",
+      "三个窗口保留各自的开始时间"
+    ]
+  },
+  {
+    "id": "pilot-filmstrip-first-fill",
+    "segment": "17-Pilot-First",
+    "startFrame": 13566,
+    "endFrame": 13752,
+    "posterFrame": 135,
+    "materialIds": [
+      "filmstrip-progress"
+    ],
+    "name": "缩略图进度轴首次填充",
+    "description": "上一镜的教程窗淡出，空进度轴和缩略图槽显现。进度条向右推进，缩略图从右续入，图带同步向左滚动。",
+    "useCases": [
+      "展示制作进度",
+      "用连续缩略图呈现逐步完成"
+    ],
+    "replaceable": [
+      "整组缩略图",
+      "起止时间",
+      "底部字幕"
+    ],
+    "preserve": [
+      "先显示空槽，再随进度逐张填入",
+      "进度条向右增长时，缩略图带向左滚动"
+    ]
+  }
+]

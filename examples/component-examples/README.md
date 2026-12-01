@@ -9,7 +9,7 @@
 | `CardSpotlight` · 卡片放大回位 | 卡片放大回位 | [使用说明](./card-spotlight/README.md) · [入口](./card-spotlight/index.tsx) | 待用户确认 |
 | `CardEntrance` / `FocusLayer` · 卡片入场、前景聚焦 | 文档聚焦 | [使用说明](./document-focus/README.md) · [入口](./document-focus/index.tsx) | 待用户确认 |
 | `ContentCollapse` / `BranchingPaths` · 内容收拢、多路径演示 | 小节收束 | [使用说明](./content-collapse/README.md) · [入口](./content-collapse/index.tsx) | 待用户确认 |
-| `ContentCollapse` / `ChapterHeading` · 内容收拢、章节标题切换 | 章节缩略卡 | [使用说明](./scene-thumbnail/README.md) · [入口](./scene-thumbnail/index.tsx) | 待用户确认 |
+| `ContentCollapse` / `ChapterHeading` / `FanCardDeck` · 内容收拢、章节标题切换、扇形卡组 | 章节缩略卡 | [使用说明](./scene-thumbnail/README.md) · [入口](./scene-thumbnail/index.tsx) | 待用户确认 |
 | `CardEntrance` / `ContentCollapse` / `AgentPipeline` · 卡片入场、内容收拢、Agent 成片流程 | 素材准备卡 | [使用说明](./preparation-cards/README.md) · [入口](./preparation-cards/index.tsx) | 待用户确认 |
 | `TypewriterComparison` · 打字对照 | 自己写与 AI 写 | [使用说明](./writing-comparison/README.md) · [入口](./writing-comparison/index.tsx) | 待用户确认 |
 | `UsageMeter` · 计数与分格电量 | 用量与电量切换 | [使用说明](./usage-meter/README.md) · [入口](./usage-meter/index.tsx) | 待用户确认 |
@@ -23,7 +23,9 @@
 | `CardEntrance` · 卡片入场 | 文字三路入卡 | [使用说明](./transcript-routing/README.md) · [入口](./transcript-routing/index.tsx) | 待用户确认 |
 | `TextFlip` · 文字翻转替换 | 脚本扫过与三处错词校正 | [使用说明](./script-correction/README.md) · [入口](./script-correction/index.tsx) | 待用户确认 |
 
-当前十八份完整范例均具备独立入口、完整预览和替换说明；新范例的视觉验收状态仍以上表为准。
+第 1–17 段可按段号在素材库查找。直接取自成片时间线的 38 个镜头见[完整动效范例](./reference-motions/README.md)及[独立入口](./reference-motions/index.tsx)。
+
+当前 56 个完整范例均具备独立入口、预览和替换说明。其中 46 个来自前 14 段。31 张组件卡均已关联至少一个范例。新增和延长的范例待用户视觉确认。
 
 本站完整范例预览产物位于 `apps/catalog/public/examples/`，由对应案例的导出脚本生成。素材站仅引用范例元数据和预览文件，不另写案例动画，也不将固定组合重新导出为通用组件。
 

@@ -1,6 +1,6 @@
 export type CategoryId = 'audio' | 'captions' | 'charts' | 'backgrounds' | 'effects' | 'layouts' | 'overlays' | 'storytelling' | 'text-effects';
 export type CatalogCategory = {id: CategoryId; name: string};
-export type MaterialId = 'perspective-panel' | 'exploded-layers' | 'fan-card-deck' | 'chapter-heading' | 'blurred-collage' | 'audio-pulse-badge' | 'chapter-card-row' | 'branching-paths' | 'content-collapse' | 'target-reticle' | 'constraint-switches' | 'card-entrance' | 'drop-card' | 'impact-recoil' | 'focus-layer' | 'tethered-motion' | 'rising-curve' | 'constraint-release' | 'agent-pipeline' | 'typewriter-comparison' | 'text-flip' | 'card-spotlight' | 'progress-row' | 'filmstrip-progress' | 'usage-meter' | 'token-bowl' | 'file-into-container' | 'document-window' | 'highlight-box' | 'collapsing-title';
+export type MaterialId = 'perspective-panel' | 'exploded-layers' | 'fan-card-deck' | 'chapter-heading' | 'blurred-collage' | 'audio-pulse-badge' | 'chapter-card-row' | 'branching-paths' | 'content-collapse' | 'target-reticle' | 'constraint-switches' | 'card-entrance' | 'drop-card' | 'impact-recoil' | 'stamp-impact' | 'focus-layer' | 'tethered-motion' | 'rising-curve' | 'constraint-release' | 'agent-pipeline' | 'typewriter-comparison' | 'text-flip' | 'card-spotlight' | 'progress-row' | 'filmstrip-progress' | 'usage-meter' | 'token-bowl' | 'file-into-container' | 'document-window' | 'highlight-box' | 'collapsing-title';
 export type CatalogItem = {id: MaterialId; category: CategoryId; name: string; component: string; description: string; usage: string; durationInFrames: number; posterFrame: number; code: string};
 
 export const categories: CatalogCategory[] = [
@@ -16,6 +16,10 @@ export const categories: CatalogCategory[] = [
 ];
 
 export const catalog: CatalogItem[] = [
+  {id:'stamp-impact',category:'effects',name:'盖章回弹',component:'StampImpact',description:'印章压下时快速缩小，短暂压缩后回弹归位。文字、位置、颜色和进度可换',usage:'结果确认 · 章节结论',durationInFrames:105,posterFrame:66,code:`import {StampImpact} from '@remotions/animations';
+
+{frame >= stampAt && <StampImpact progress={(frame - stampAt) / 8} x={327} y={191}
+  color="#d54834">已验收</StampImpact>}`},
   {id:'filmstrip-progress',category:'charts',name:'缩略图进度轴',component:'FilmstripProgress',description:'随进度填充缩略图，可滚动、逐张打勾和回退重做。进度与每张卡的状态独立控制',usage:'样片验收 · 视频制作进度',durationInFrames:210,posterFrame:113,code:`import {FilmstripProgress} from '@remotions/animations';
 
 <FilmstripProgress firstTime="00:00" lastTime="16:00" progress={progress}

@@ -8,7 +8,7 @@ export type DropCardsExampleProps = {tools?: VoiceTools};
 export const DropCardsExample = ({tools}: DropCardsExampleProps) => {
   const localFrame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
-  const frame = 9370 + localFrame * (30 / fps);
+  const frame = 9314 + localFrame * (30 / fps);
   return <AbsoluteFill style={{background:'#f5f6ef', overflow:'hidden', fontFamily:'"Microsoft YaHei", "Noto Sans CJK SC", sans-serif'}}>
     <div style={{position:'absolute', width:800, height:450, transformOrigin:'0 0', transform:`scale(${width/800},${height/450})`}}>
       <PaperBackground time={frame / 30}/>

@@ -16,10 +16,37 @@ import impactRecoil from '../../../examples/component-examples/impact-recoil/exa
 import srtSync from '../../../examples/component-examples/srt-sync/example.json';
 import transcriptRouting from '../../../examples/component-examples/transcript-routing/example.json';
 import scriptCorrection from '../../../examples/component-examples/script-correction/example.json';
+import {referenceMotionExamples} from '../../../examples/component-examples/reference-motions/definition';
 import type {MaterialId} from './catalog';
 
-export type MaterialExample=Omit<typeof progressComparison,'defaultProps'> & {defaultProps:Readonly<Record<string,unknown>>};
-export const materialExamples:readonly MaterialExample[]=[progressComparison,scriptDocument,cardSpotlight,documentFocus,sectionCollapse,sceneThumbnail,preparationCards,writingComparison,usageComparison,threeStepFlow,tutorialWalkthrough,resourceCredits,materialFiling,dropCards,impactRecoil,srtSync,transcriptRouting,scriptCorrection];
+export type MaterialExample=Omit<typeof progressComparison,'defaultProps'> & {segment:string;defaultProps:Readonly<Record<string,unknown>>};
+
+const legacySegments:Record<string,string>={
+  'section-collapse':'01-Opening-Principle',
+  'scene-thumbnail':'01-Opening-Principle',
+  'document-focus-gallery':'02-Principles-Preparation',
+  'preparation-cards':'02-Principles-Preparation',
+  'progress-row-comparison':'03-Script-Chapter',
+  'script-document-guide':'03-Script-Chapter',
+  'card-spotlight-return':'03-Script-Chapter',
+  'writing-comparison':'03-Script-Chapter',
+  'material-filing':'07-Material-Collection',
+  'usage-meter-comparison':'08-Material-Quality',
+  'three-step-flow':'09-Green-Screen',
+  'tutorial-walkthrough':'10-Editor-Walkthrough',
+  'resource-credits':'11-Animation-Sources',
+  'drop-cards':'12-Narration',
+  'impact-recoil':'13-Srt-Sync',
+  'srt-sync':'13-Srt-Sync',
+  'transcript-routing':'13-Srt-Sync',
+  'script-correction':'14-Whisper-Srt',
+};
+const legacyExamples=[progressComparison,scriptDocument,cardSpotlight,documentFocus,sectionCollapse,sceneThumbnail,preparationCards,writingComparison,usageComparison,threeStepFlow,tutorialWalkthrough,resourceCredits,materialFiling,dropCards,impactRecoil,srtSync,transcriptRouting,scriptCorrection];
+export const materialExamples:readonly MaterialExample[]=[
+  ...legacyExamples.map(example=>({...example,segment:legacySegments[example.id]})),
+  ...referenceMotionExamples,
+];
+export const exampleSegments=[...new Set(materialExamples.map(example=>example.segment))].sort();
 export const getMaterialExamples=(materialId:MaterialId)=>materialExamples.filter(example=>example.materialIds.includes(materialId));
 
 export const getExampleUsage=(example:MaterialExample)=>`import {Composition} from 'remotion';

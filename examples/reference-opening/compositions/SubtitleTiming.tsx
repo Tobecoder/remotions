@@ -41,7 +41,7 @@ const promptLines = [
   {start: 12212, text: '- 最后检查字幕与实际配音是否准确同步。'},
 ];
 
-const TimingPrompt = ({frame}: {frame: number}) => <CardEntrance data-subtitle-timing-prompt
+const TimingPrompt = ({frame, copy}: {frame: number; copy?: readonly string[]}) => <CardEntrance data-subtitle-timing-prompt
   progress={during(frame, 12179, 12192)} x={39.5} y={47} width={721} height={104} offset={{x: 0, y: -22}}
   borderRadius={12} background="#fafbf7" boxShadow="0 11px 23px #282c3822">
   <div style={{height: 25, padding: '6px 13px', boxSizing: 'border-box', borderBottom: '1px solid #d4d4cd', fontSize: 8.5, color: '#646976'}}>
@@ -52,7 +52,7 @@ const TimingPrompt = ({frame}: {frame: number}) => <CardEntrance data-subtitle-t
       paddingLeft: 6, borderRadius: 3, opacity: during(frame, start, start + 8),
       background: index === 1 ? `rgba(218, 92, 77, ${.08 * during(frame, 12361, 12369)})` : undefined,
       boxShadow: index === 1 ? `inset 2px 0 rgba(196, 80, 56, ${during(frame, 12361, 12369)})` : undefined,
-    }}>{text}</div>)}
+    }}>{copy?.[index] ?? text}</div>)}
   </div>
 </CardEntrance>;
 
@@ -61,7 +61,7 @@ const playheadX = (frame: number, gap: number) => {
   return 114 + (frame - 12178) * 1.21 + gap * during(frame, 12453, 12456);
 };
 
-export const SubtitleTiming = ({frame}: {frame: number}) => {
+export const SubtitleTiming = ({frame, promptCopy}: {frame: number; promptCopy?: readonly string[]}) => {
   const enter = during(frame, 11876, 11884);
   const exit = during(frame, 12468, 12477);
   const marker = during(frame, 11913, 11932);
@@ -114,6 +114,6 @@ export const SubtitleTiming = ({frame}: {frame: number}) => {
       {frame >= 11906 && <line data-subtitle-timing-playhead x1={playhead} x2={playhead}
         y1="124" y2="275.5" stroke={ink} strokeWidth="1.65" strokeLinecap="round"/>}
     </svg>
-    {frame >= 12179 && <TimingPrompt frame={frame}/>}
+    {frame >= 12179 && <TimingPrompt frame={frame} copy={promptCopy}/>}
   </div>;
 };

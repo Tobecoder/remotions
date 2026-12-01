@@ -3,7 +3,7 @@ import {AudioPulseBadge, BlurredCollage, BranchingPaths, ChapterCardRow, Chapter
 import {pathCardLayout} from '../../../packages/animations/src/reference-opening/continuation-motion';
 import {clamp, during, tiltedPose} from '../../../packages/animations/src/reference-opening/motion';
 import type {MaterialId} from './catalog';
-import {AgentPipeline,TypewriterComparison,TextFlip,CardSpotlight,ProgressRow,FilmstripProgress,UsageMeter,TokenBowl,FileIntoContainer,DocumentWindow,HighlightBox,CollapsingTitle} from '../../../packages/animations/src';
+import {AgentPipeline,TypewriterComparison,TextFlip,CardSpotlight,ProgressRow,FilmstripProgress,UsageMeter,TokenBowl,FileIntoContainer,DocumentWindow,HighlightBox,CollapsingTitle,StampImpact} from '../../../packages/animations/src';
 import {PreparationArtwork} from '../../../packages/animations/src/reference-opening/PreparationArtwork';
 import {PanelScroll,LiveWaveform,LiveTimeline,LiveCaptionLines} from '../../../packages/animations/src/reference-opening/LivePanelContent';
 import {NeuronPreview} from '../../../packages/animations/src/reference-opening/NeuronPreview';
@@ -124,6 +124,7 @@ export const MaterialDemo=({id}:{id:MaterialId})=>{
       </div>
     </CardEntrance>;break;
     case 'impact-recoil':content=<ImpactRecoilDemo frame={frame}/>;break;
+    case 'stamp-impact':content=frame>=36&&<StampImpact progress={(frame-36)/8} opacity={during(frame,36,38)}>已验收</StampImpact>;break;
     case 'drop-card':content=<DropCardDemo frame={frame}/>;break;
     case 'file-into-container':content=<FilingDemo time={time}/>;break;
     case 'token-bowl':content=<TokenBowl time={time} startAt={.3} count={20} x={260} y={110} width={280}/>;break;

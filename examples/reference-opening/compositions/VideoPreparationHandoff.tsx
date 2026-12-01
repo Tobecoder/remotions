@@ -51,7 +51,7 @@ export const ProductionChapter = ({frame}: {frame: number}) => {
   </div>;
 };
 
-export const VideoPreparationHandoff = ({frame}: {frame: number}) => {
+export const VideoPreparationHandoff = ({frame, titles}: {frame: number; titles?: readonly string[]}) => {
   const firstHop = clamp((frame - 12506) / 11);
   const secondHop = clamp((frame - 12517) / 12);
   const agentX = -54 + 133 * firstHop + 56 * secondHop;
@@ -81,7 +81,7 @@ export const VideoPreparationHandoff = ({frame}: {frame: number}) => {
           fromScale={.97} background="#fbfafc" boxShadow="0 9px 17px #31374327, inset 0 0 0 1px #ffffffab"
           style={{transformOrigin: '50% 50%', overflow: 'visible'}}>
           <Img src={staticFile(`textures/preparation-${artwork}.jpg`)} alt="" style={{position: 'absolute', left: 7, top: 10, width: 79, height: 79, objectFit: 'contain', borderRadius: 6}}/>
-          <div style={{position: 'absolute', top: 95, left: 0, width: '100%', textAlign: 'center', fontSize: 11, fontWeight: 900, color: '#292c36'}}>{title}</div>
+          <div style={{position: 'absolute', top: 95, left: 0, width: '100%', textAlign: 'center', fontSize: 11, fontWeight: 900, color: '#292c36'}}>{titles?.[index] ?? title}</div>
           {detail && <div style={{position: 'absolute', top: 109, left: 0, width: '100%', textAlign: 'center', fontSize: 4.6, fontWeight: 700, color: '#292c36'}}>{detail}</div>}
         </CardEntrance>
       </ContentCollapse>;

@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 import {afterEach,describe,expect,it} from 'vitest';
 import {cleanup,fireEvent,render,screen} from '@testing-library/react';
-import {MaterialExamples} from './MaterialExamples';
+import {CompleteExampleGallery, MaterialExamples} from './MaterialExamples';
 
 afterEach(cleanup);
 
@@ -37,9 +37,37 @@ describe('full examples associated with a standalone material',()=>{
     fireEvent.click(toggle);
     expect(container.querySelector('video')).toBeNull();
   });
-  it('does not show another component an unrelated example',()=>{
+  it('opens the original screen-to-perspective transition from its material card',()=>{
     const {container}=render(<MaterialExamples materialId="perspective-panel"/>);
-    expect(container.querySelector('button,video')).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'查看完整范例 · 片头制作方法与透视分层'}));
+    expect(container.querySelector('video')!.getAttribute('src')).toBe('/examples/opening-layer-explosion.mp4');
+  });
+  it('shows three examples by default and unloads extra previews when the list is collapsed',()=>{
+    const {container}=render(<MaterialExamples materialId="card-entrance"/>);
+    const visibleIds=()=>Array.from(container.querySelectorAll<HTMLElement>('[data-material-example]'),item=>item.dataset.materialExample);
+    const firstThree=['document-focus-gallery','preparation-cards','three-step-flow'];
+    const extraExampleName='查看完整范例 · 方法切换与操作步骤';
+    const toggle=screen.getByRole('button',{name:/显示更多范例/});
+
+    expect(visibleIds()).toEqual(firstThree);
+    expect(screen.queryByRole('button',{name:extraExampleName})).toBeNull();
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(visibleIds().slice(0,4)).toEqual([...firstThree,'tutorial-walkthrough']);
+    fireEvent.click(screen.getByRole('button',{name:extraExampleName}));
+    expect(container.querySelector('video')?.getAttribute('src')).toBe('/examples/tutorial-walkthrough.mp4');
+
+    fireEvent.click(screen.getByRole('button',{name:'收起更多范例'}));
+    expect(visibleIds()).toEqual(firstThree);
+    expect(container.querySelector('video')).toBeNull();
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  });
+  it('omits the disclosure when all three examples already fit',()=>{
+    const {container}=render(<MaterialExamples materialId="document-window"/>);
+    expect(container.querySelectorAll('[data-material-example]')).toHaveLength(3);
+    expect(screen.queryByRole('button',{name:/显示更多范例/})).toBeNull();
   });
   it('opens the whole section, collapse and summary hold from the independent collapse action',()=>{
     const {container}=render(<MaterialExamples materialId="content-collapse"/>);
@@ -67,7 +95,7 @@ describe('full examples associated with a standalone material',()=>{
     const {container,rerender}=render(<MaterialExamples materialId="content-collapse"/>);
     for(const materialId of ['content-collapse','chapter-heading'] as const){
       rerender(<MaterialExamples materialId={materialId}/>);
-      expect(container.querySelectorAll('[data-material-example]')).toHaveLength(materialId==='content-collapse'?4:1);
+      expect(container.querySelectorAll('[data-material-example]')).toHaveLength(materialId==='content-collapse'?3:2);
       const toggle=screen.getByRole('button',{name:'查看完整范例 · 章节缩略卡'});
       fireEvent.click(toggle);
       const panel=screen.getByRole('region',{name:'章节缩略卡完整范例'});
@@ -130,4 +158,37 @@ describe('full examples associated with a standalone material',()=>{
       fireEvent.click(toggle);expect(container.querySelector('video')).toBeNull();
     }
   });
+});
+
+it('searches the complete gallery and starts only the selected preview',()=>{
+  const {container}=render(<CompleteExampleGallery/>);
+  const search=screen.getByRole('searchbox',{name:'搜索完整范例'});
+  expect(container.querySelectorAll('[data-material-example]')).toHaveLength(56);
+  expect(container.querySelector('video')).toBeNull();
+  fireEvent.change(search,{target:{value:'绕窗'}});
+  expect(container.querySelectorAll('[data-material-example]')).toHaveLength(1);
+  const toggle=screen.getByRole('button',{name:'查看范例预览 · 窗口翻转与绕窗飞卡'});
+  fireEvent.click(toggle);
+  const video=screen.getByRole('region',{name:'窗口翻转与绕窗飞卡完整范例'}).querySelector('video')!;
+  expect(video.getAttribute('src')).toBe('/examples/skill-window-orbit.mp4');
+  expect(video.autoplay).toBe(true);
+  fireEvent.change(search,{target:{value:'不存在的镜头'}});
+  expect(screen.getByRole('status').textContent).toBe('没有匹配的范例');
+  expect(container.querySelector('video')).toBeNull();
+});
+
+it('filters by source segment and searches within that segment',()=>{
+  const {container}=render(<CompleteExampleGallery/>);
+  const segment=screen.getByRole('combobox',{name:'按原片分段筛选'});
+  fireEvent.change(segment,{target:{value:'12-Narration'}});
+  expect(container.querySelectorAll('[data-material-example]')).toHaveLength(4);
+  expect(screen.getAllByText('第 12 段')).toHaveLength(5);
+  expect(screen.getByRole('heading',{name:'吉祥物连跳与波形变绿'})).toBeTruthy();
+  expect(screen.getByRole('heading',{name:'音色描述与文档飞入 Agent'})).toBeTruthy();
+
+  fireEvent.change(screen.getByRole('searchbox',{name:'搜索完整范例'}),{target:{value:'话筒抖动'}});
+  expect(container.querySelectorAll('[data-material-example]')).toHaveLength(1);
+  expect(screen.getByRole('heading',{name:'标签描边、散开与话筒抖动'})).toBeTruthy();
+  fireEvent.change(segment,{target:{value:'04-Material-Notes'}});
+  expect(screen.getByRole('status').textContent).toBe('没有匹配的范例');
 });
