@@ -4,7 +4,7 @@ import {draftMaterials} from './draftReview';
 
 describe('curated catalog', () => {
   it('registers the standalone materials under their matching categories', () => {
-    expect(catalog).toHaveLength(29);
+    expect(catalog).toHaveLength(30);
     expect(new Set(catalog.map(item=>item.id)).size).toBe(catalog.length);
     expect(catalog.filter(item=>item.category==='layouts').map(item=>item.component).sort()).toEqual(['PerspectivePanel','FanCardDeck','ContentCollapse','CardSpotlight','DocumentWindow','CardEntrance','DropCard','FocusLayer'].sort());
     expect(catalog.some(item=>['ScriptDocumentGuide','ProgressRace','DocumentFocusGallery','SectionCollapse','SceneThumbnail','PreparationCards'].includes(item.component))).toBe(false);
@@ -16,6 +16,7 @@ describe('curated catalog', () => {
     expect(catalog.filter(item=>item.category==='storytelling').map(item=>item.component).sort()).toEqual(['ExplodedLayers','ChapterCardRow','BranchingPaths','TargetReticle','ConstraintSwitches','TetheredMotion','ConstraintRelease','AgentPipeline','TokenBowl','FileIntoContainer'].sort());
     expect(catalog.find(item=>item.component==='RisingCurve')?.category).toBe('charts');
     expect(catalog.find(item=>item.component==='ProgressRow')?.category).toBe('charts');
+    expect(catalog.find(item=>item.component==='FilmstripProgress')?.category).toBe('charts');
     expect(catalog.find(item=>item.component==='HighlightBox')?.category).toBe('overlays');
     expect(catalog.find(item=>item.component==='CollapsingTitle')?.category).toBe('text-effects');
     expect(catalog.find(item=>item.component==='TextFlip')?.category).toBe('text-effects');

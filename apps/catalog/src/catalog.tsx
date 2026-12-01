@@ -1,6 +1,6 @@
 export type CategoryId = 'audio' | 'captions' | 'charts' | 'backgrounds' | 'effects' | 'layouts' | 'overlays' | 'storytelling' | 'text-effects';
 export type CatalogCategory = {id: CategoryId; name: string};
-export type MaterialId = 'perspective-panel' | 'exploded-layers' | 'fan-card-deck' | 'chapter-heading' | 'blurred-collage' | 'audio-pulse-badge' | 'chapter-card-row' | 'branching-paths' | 'content-collapse' | 'target-reticle' | 'constraint-switches' | 'card-entrance' | 'drop-card' | 'impact-recoil' | 'focus-layer' | 'tethered-motion' | 'rising-curve' | 'constraint-release' | 'agent-pipeline' | 'typewriter-comparison' | 'text-flip' | 'card-spotlight' | 'progress-row' | 'usage-meter' | 'token-bowl' | 'file-into-container' | 'document-window' | 'highlight-box' | 'collapsing-title';
+export type MaterialId = 'perspective-panel' | 'exploded-layers' | 'fan-card-deck' | 'chapter-heading' | 'blurred-collage' | 'audio-pulse-badge' | 'chapter-card-row' | 'branching-paths' | 'content-collapse' | 'target-reticle' | 'constraint-switches' | 'card-entrance' | 'drop-card' | 'impact-recoil' | 'focus-layer' | 'tethered-motion' | 'rising-curve' | 'constraint-release' | 'agent-pipeline' | 'typewriter-comparison' | 'text-flip' | 'card-spotlight' | 'progress-row' | 'filmstrip-progress' | 'usage-meter' | 'token-bowl' | 'file-into-container' | 'document-window' | 'highlight-box' | 'collapsing-title';
 export type CatalogItem = {id: MaterialId; category: CategoryId; name: string; component: string; description: string; usage: string; durationInFrames: number; posterFrame: number; code: string};
 
 export const categories: CatalogCategory[] = [
@@ -16,6 +16,14 @@ export const categories: CatalogCategory[] = [
 ];
 
 export const catalog: CatalogItem[] = [
+  {id:'filmstrip-progress',category:'charts',name:'缩略图进度轴',component:'FilmstripProgress',description:'随进度填充缩略图，可滚动、逐张打勾和回退重做。进度与每张卡的状态独立控制',usage:'样片验收 · 视频制作进度',durationInFrames:210,posterFrame:113,code:`import {FilmstripProgress} from '@remotions/animations';
+
+<FilmstripProgress firstTime="00:00" lastTime="16:00" progress={progress}
+  items={shots.map((shot, index) => ({
+    id: shot.id,
+    content: index < ready ? shot.preview : undefined,
+    checked: index < confirmed ? 1 : 0,
+  }))} />`},
   {id:'text-flip',category:'text-effects',name:'文字翻转替换',component:'TextFlip',description:'原文字纵向压扁，替换后展开。可设置替换时刻、前后内容和样式',usage:'错字校准 · 行内文字更新',durationInFrames:105,posterFrame:42,code:`import {TextFlip} from '@remotions/animations';
 
 <p>根据<TextFlip frame={(frame - 54) / 3}

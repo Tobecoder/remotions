@@ -37,6 +37,8 @@ export {CardSpotlight} from './CardSpotlight';
 export type {CardSpotlightProps,SpotlightRect} from './CardSpotlight';
 export {ProgressRow} from './ProgressRow';
 export type {ProgressRowProps} from './ProgressRow';
+export {FilmstripProgress} from './FilmstripProgress';
+export type {FilmstripItem, FilmstripProgressProps} from './FilmstripProgress';
 export {UsageMeter} from './UsageMeter';
 export {TokenBowl} from './TokenBowl';
 export type {TokenBowlProps} from './TokenBowl';

@@ -1,4 +1,4 @@
-# 原片开头到 7:32.200 · Remotion 分段预览
+# 原片开头到 8:01.267 · Remotion 分段预览
 
 [打开 Studio](http://localhost:3004/01-Opening-Principle)。每段从自己的第 0 秒开始。每段至少 20 秒，超过 20 秒后在完整的讲解或章节节点结束；相邻短镜头合并，保留原有画面和节奏，不用停帧或重复画面凑时长。
 
@@ -20,14 +20,17 @@
 | [14 本地 Whisper 与 SRT 校准](http://127.0.0.1:3004/14-Whisper-Srt) | 5:58.467–6:35.667 | 37.2 秒 | 字幕宽度示例结束，下一张时间线前 |
 | [15 字幕时间戳与制作交接](http://127.0.0.1:3004/15-Subtitle-Timing) | 6:35.667–7:02.700 | 27.033 秒 | 四张素材卡交给 Agent，成片预览展开 |
 | [16 Skill 取舍与制作自由度](http://127.0.0.1:3004/16-Skill-Design) | 7:02.700–7:32.200 | 29.5 秒 | 交给模型导演规划，下一条制作提醒开始前 |
+| [17 先做样片，再制作整片](http://127.0.0.1:3004/17-Pilot-First) | 7:32.200–8:01.267 | 29.067 秒 | 重做的时间和 token 成本，下一情境前 |
 
 单段可用以下命令导出。
 
 ```powershell
-node examples/reference-opening/render.mjs --segment 16-Skill-Design
+node examples/reference-opening/render.mjs --segment 17-Pilot-First
 ```
 
-用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Skill-Design`。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Pilot`。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+
+第 17 段的动作顺序和时间点见 [先做样片，再制作整片](PILOT-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/pilot-review/)可以跳到盖章、样片放大、整片确认和斜落回退。[素材库](http://127.0.0.1:3000/#library)的「数据图表」可以单独播放「缩略图进度轴」。
 
 第 16 段的动作顺序和时间点见 [Skill 取舍与制作自由度](SKILL-DESIGN-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/skill-design-review/)可跳转到弧形展开、窗口翻转、约束跌落和字体样张。
 

@@ -1,9 +1,9 @@
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {AudioPulseBadge, BlurredCollage, BranchingPaths, ChapterCardRow, ChapterHeading, ConstraintRelease, ConstraintSwitches, CardEntrance, DropCard, ImpactRecoil, FocusLayer, ExplodedLayers, FanCardDeck, PerspectivePanel, RisingCurve, ContentCollapse, TargetReticle, TetheredMotion} from '../../../packages/animations/src';
 import {pathCardLayout} from '../../../packages/animations/src/reference-opening/continuation-motion';
-import {during, tiltedPose} from '../../../packages/animations/src/reference-opening/motion';
+import {clamp, during, tiltedPose} from '../../../packages/animations/src/reference-opening/motion';
 import type {MaterialId} from './catalog';
-import {AgentPipeline,TypewriterComparison,TextFlip,CardSpotlight,ProgressRow,UsageMeter,TokenBowl,FileIntoContainer,DocumentWindow,HighlightBox,CollapsingTitle} from '../../../packages/animations/src';
+import {AgentPipeline,TypewriterComparison,TextFlip,CardSpotlight,ProgressRow,FilmstripProgress,UsageMeter,TokenBowl,FileIntoContainer,DocumentWindow,HighlightBox,CollapsingTitle} from '../../../packages/animations/src';
 import {PreparationArtwork} from '../../../packages/animations/src/reference-opening/PreparationArtwork';
 import {PanelScroll,LiveWaveform,LiveTimeline,LiveCaptionLines} from '../../../packages/animations/src/reference-opening/LivePanelContent';
 import {NeuronPreview} from '../../../packages/animations/src/reference-opening/NeuronPreview';
@@ -23,6 +23,19 @@ const FanArtwork=({index}:{index:number})=><div style={{position:'relative',widt
 </div>;
 
 const PathArtwork=({index}:{index:number})=><svg viewBox="0 0 160 90" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill={colors[index%colors.length]}/><circle cx={45+index%3*25} cy="35" r="24" fill="#ffffff44"/><path d="M0 90L60 35L120 90Z" fill="#ffffff28"/><path d="M70 90L120 54L170 90Z" fill="#ffffff44"/><text x="12" y="76" fontSize="13" fontFamily="sans-serif" fill="#fff">{['构思','素材','实验','结果'][index%4]}</text></svg>;
+
+const FilmstripDemo = ({frame}: {frame: number}) => {
+  const redo = frame >= 153;
+  const drop = during(frame, 133, 152);
+  const progress = redo ? clamp((frame - 160) / 76) : clamp((frame - 14) / 86);
+  return <FilmstripProgress x={47} y={174} width={706} firstTime="00:00" lastTime="16:00" progress={progress}
+    color={redo ? '#c84651' : '#d54834'} scroll={(redo ? 120 : 160) * progress}
+    stripStyle={redo ? undefined : {opacity: 1 - drop, transform: `translateY(${56 * drop}px) rotate(${12 * drop}deg)`}}
+    items={Array.from({length: 9}, (_, index) => ({id: String(index),
+      content: index < Math.ceil(progress * 9) ? <PathArtwork index={index}/> : undefined,
+      checked: redo ? 0 : during(frame, 92 + index * 4, 100 + index * 4),
+    }))}/>;
+};
 
 
 const GalleryDocument=({index}:{index:number})=><div style={{padding:16,boxSizing:'border-box',height:'100%',background:'#fff',color:'#30343e'}}><div style={{fontFamily:'monospace',fontSize:8,color:'#8d9296',marginBottom:8}}>REFERENCE / 0{index+1}</div><div style={{fontSize:19,fontWeight:800,marginBottom:13}}>{['从参考到方法','让结构更清楚','把证据放进画面','减少不必要的条件','重新组织信息'][index%5]}</div><div style={{height:40,background:colors[index%5]+'33',marginBottom:11}}/>{[95,78,88].map((w,i)=><div key={i} style={{width:`${w}%`,height:3,background:'#d8dde0',marginTop:5}}/>)}</div>;
@@ -120,6 +133,7 @@ export const MaterialDemo=({id}:{id:MaterialId})=>{
     case 'typewriter-comparison':content=<TypewriterComparison time={time} heading="两种方案，对照来看" left={{label:'方案 A',columnTitle:'方案 A',text:'先提出问题。\n再给出一个例子。\n最后归纳结论。',thumbnail:<PreparationArtwork kind={0}/>,compactTitle:'方案 A',compactDescription:'从问题到结论'}} right={{label:'方案 B',columnTitle:'方案 B',text:'先展示具体案例。\n再解释背后的原理。\n最后回到问题。',thumbnail:<PathArtwork index={2}/>,compactTitle:'方案 B',compactDescription:'从案例到原理'}}/>;break;
     case 'card-spotlight':content=<SpotlightDemo time={time}/>;break;
     case 'progress-row':{const progress=during(time,.4,4.4);content=<ProgressRow label="素材准备" progress={progress} color="#409eff" time={time} status={progress>=1?'complete':'waiting'} caption={<span style={{fontSize:11,color:'#7c8593'}}>收集并整理画面素材</span>} value={`${Math.round(progress*100)}%`}/>;break;}
+    case 'filmstrip-progress':content=<FilmstripDemo frame={frame}/>;break;
     case 'agent-pipeline':content=<AgentPipeline time={time} output={<DemoDocument title="一条完整的讲解视频"/>}/>;break;
     case 'target-reticle':content=<TargetReticle time={time}/>;break;
     case 'constraint-switches':content=<ConstraintSwitches time={time+2.2}/>;break;

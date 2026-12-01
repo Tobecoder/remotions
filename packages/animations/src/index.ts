@@ -35,6 +35,8 @@ export {CardSpotlight} from './reference-opening/CardSpotlight';
 export type {CardSpotlightProps,SpotlightRect} from './reference-opening/CardSpotlight';
 export {ProgressRow} from './reference-opening/ProgressRow';
 export type {ProgressRowProps} from './reference-opening/ProgressRow';
+export {FilmstripProgress} from './reference-opening/FilmstripProgress';
+export type {FilmstripItem, FilmstripProgressProps} from './reference-opening/FilmstripProgress';
 export {UsageMeter} from './reference-opening/UsageMeter';
 export {TokenBowl} from './reference-opening/TokenBowl';
 export type {TokenBowlProps} from './reference-opening/TokenBowl';

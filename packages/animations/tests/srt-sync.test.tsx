@@ -7,6 +7,7 @@ import {SrtFilm} from '../../../examples/reference-opening/SrtScene';
 import {WhisperFilm, whisperStartFrame, whisperEndFrame} from '../../../examples/reference-opening/WhisperScene';
 import {SubtitleTimingFilm, subtitleTimingEndFrame} from '../../../examples/reference-opening/SubtitleTimingScene';
 import {SkillDesignFilm, skillDesignEndFrame} from '../../../examples/reference-opening/SkillDesignScene';
+import {PilotFilm, pilotEndFrame} from '../../../examples/reference-opening/PilotScene';
 import {SrtSyncExample} from '../../../examples/reference-opening/compositions/SrtSynchronization';
 import {TranscriptRoutingExample} from '../../../examples/component-examples/transcript-routing/Example';
 import {ScriptCorrectionExample} from '../../../examples/component-examples/script-correction/Example';
@@ -87,7 +88,7 @@ describe('Skill design continuation', () => {
   it('keeps the previous film up to the handoff and plays the previous tutorial in the new window', () => {
     clock.frame = subtitleTimingEndFrame - 1;
     expect(renderToStaticMarkup(<SkillDesignFilm/>)).toBe(renderToStaticMarkup(<SubtitleTimingFilm/>));
-    expect(segments.at(-1)).toEqual({id: '16-Skill-Design', endFrame: skillDesignEndFrame});
+    expect(segments[15]).toEqual({id: '16-Skill-Design', endFrame: skillDesignEndFrame});
     const first = atSkill(subtitleTimingEndFrame);
     expect(first.body.textContent).toContain('但我知道大家更关心的是');
     expect(first.querySelector('[data-skill-tutorial-window] video')?.getAttribute('src')).toBe('skill-design/tutorial-recap.mp4');
@@ -114,6 +115,43 @@ describe('Skill design continuation', () => {
     expect(atSkill(13395).querySelector('[data-opus-background]')).not.toBeNull();
     expect(atSkill(13465).querySelector('[data-opus-type-sample]')).toBeNull();
     expect(atSkill(13479).querySelector('[data-opus-type-sample]')?.textContent).toContain('Aa 永');
+  });
+});
+
+describe('pilot-first continuation', () => {
+  const atPilot = (frame: number) => {
+    clock.frame = frame;
+    return new DOMParser().parseFromString(renderToStaticMarkup(<PilotFilm/>), 'text/html');
+  };
+  const progress = (frame: number) => atPilot(frame).querySelector<HTMLElement>('[data-filmstrip-fill]')?.style.width;
+
+  it('retains the previous film through its last frame and starts with the warning', () => {
+    clock.frame = skillDesignEndFrame - 1;
+    expect(renderToStaticMarkup(<PilotFilm/>)).toBe(renderToStaticMarkup(<SkillDesignFilm/>));
+    expect(segments.at(-1)).toEqual({id: '17-Pilot-First', endFrame: pilotEndFrame});
+    expect(atPilot(skillDesignEndFrame).body.textContent).toContain('不过还是要特别提醒一下');
+  });
+
+  it('presses the stamp, rolls back for the pilot, then confirms the completed tiles', () => {
+    const full = atPilot(13901);
+    expect(full.querySelector('[data-pilot-temperature]')?.textContent).toBe('38.6°');
+    expect(full.querySelector('[data-pilot-stamp]')?.textContent).toBe('一次过');
+    expect(progress(13901)).toBe('100%');
+    expect(parseFloat(progress(14021) ?? '')).toBeCloseTo(9.2);
+    expect(atPilot(14021).querySelectorAll('[data-filmstrip-item] img')).toHaveLength(2);
+    expect(atPilot(14021).querySelector('[data-pilot-preview] video')?.getAttribute('src')).toBe('pilot/pilot.mp4');
+    expect(atPilot(14115).querySelector('[data-pilot-adjustment]')).not.toBeNull();
+    expect(atPilot(14165).querySelector('[data-pilot-preview]')).toBeNull();
+    expect(atPilot(14165).querySelectorAll('[data-filmstrip-check]').length).toBeGreaterThan(5);
+  });
+
+  it('restarts the timeline without resetting the clock or token count', () => {
+    const count = (frame: number) => atPilot(frame).querySelector('[data-pilot-token-count]')?.textContent;
+    expect(progress(14309)).toBe('100%');
+    expect(progress(14324)).toBe('0%');
+    expect(count(14309)).toBe('1,593,253');
+    expect(count(14333)).toBe('1,956,627');
+    expect(count(pilotEndFrame - 1)).toBe('3,480,000');
   });
 });
 
