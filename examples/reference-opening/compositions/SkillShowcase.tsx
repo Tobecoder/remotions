@@ -20,17 +20,19 @@ const clip = {
   'water-lilies': [15821, 15847],
 } as const;
 
-const Sample = ({name, frame, range}: {name: string; frame: number; range: readonly [number, number]}) => {
+export const Sample = ({name, frame, range, resolveAsset = asset}: {
+  name: string; frame: number; range: readonly [number, number]; resolveAsset?: (file: string) => string;
+}) => {
   const [start, end] = range;
   if (frame < start || frame >= end) {
-    return <Img src={asset(`${name}-${frame < start ? 'first' : 'last'}.jpg`)} alt="" style={mediaStyle}/>;
+    return <Img src={resolveAsset(`${name}-${frame < start ? 'first' : 'last'}.jpg`)} alt="" style={mediaStyle}/>;
   }
   return <Sequence from={start} durationInFrames={end - start} layout="none" showInTimeline={false}>
-    <OffthreadVideo muted src={asset(`${name}.mp4`)} style={mediaStyle}/>
+    <OffthreadVideo muted src={resolveAsset(`${name}.mp4`)} style={mediaStyle}/>
   </Sequence>;
 };
 
-const Terminal = ({name, frame, at, dark = false}: {name: string; frame: number; at: number; dark?: boolean}) => {
+export const Terminal = ({name, frame, at, dark = false}: {name: string; frame: number; at: number; dark?: boolean}) => {
   const command = `skill add ${name}`;
   const length = Math.min(command.length, Math.max(0, Math.floor((frame - at) * 1.2)));
   return <div data-skill-install={name} style={{position: 'absolute', left: 45, top: 37, font: '700 16.5px Consolas, monospace',

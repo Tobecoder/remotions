@@ -1007,5 +1007,31 @@
     "useCases": ["展示有顺序的风格样片", "从多预览网格切换当前讲解焦点"],
     "replaceable": ["画框图集和中央样片", "语法窗视频、标签与字幕"],
     "preserve": ["暗色展墙和画框先出现，再切中央样片", "每次只提亮一张，上排从左到右"]
+  },
+  {
+    "id": "vox-six-step-progression",
+    "segment": "20-Director-Samples",
+    "startFrame": 16031,
+    "endFrame": 16322,
+    "posterFrame": 255,
+    "materialIds": ["card-entrance", "content-collapse", "highlight-box"],
+    "name": "样片缩入右侧与六步制作流程",
+    "description": "横版样片缩到右侧，左边铺开六张步骤卡。红点从当前步骤跃向结果窗，竖版弹出时窗内的星纸和碎片散落。",
+    "useCases": ["用一条线展示制作流程", "连贯展示横版与竖版交付"],
+    "replaceable": ["步骤名称和图标", "横版样片、竖版预览和字幕"],
+    "preserve": ["样片先归右，左侧步骤依次出现", "红点从当前步骤跃向结果，竖版弹出时同步播放窗内动效"]
+  },
+  {
+    "id": "handdraw-stickman-style-handoff",
+    "segment": "20-Director-Samples",
+    "startFrame": 16322,
+    "endFrame": 16692,
+    "posterFrame": 350,
+    "materialIds": ["content-collapse"],
+    "name": "手绘双窗揭开与火柴人风格展开",
+    "description": "两个手绘样片错开揭开。黑白火柴人大窗接入并缩向左边，彩色、洞穴壁画、卡通样片从主窗接力飞到各自位置。",
+    "useCases": ["并排对比两种讲解方式", "由主样片扩展为多种风格展示"],
+    "replaceable": ["手绘和火柴人样片", "小窗、风格标题与底部字幕"],
+    "preserve": ["手绘左窗先出现，右窗稍后揭开", "三张样片从主窗同一区域起飞，各自转正落位"]
   }
 ]

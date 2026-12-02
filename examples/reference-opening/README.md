@@ -1,4 +1,4 @@
-# 原片开头到 8:54.367 · Remotion 分段预览
+# 原片开头到 9:16.400 · Remotion 分段预览
 
 [打开 Studio](http://localhost:3004/01-Opening-Principle)。每段从自己的第 0 秒开始。每段至少 20 秒，超过 20 秒后在完整的讲解或章节节点结束；相邻短镜头合并，保留原有画面和节奏，不用停帧或重复画面凑时长。
 
@@ -23,14 +23,17 @@
 | [17 先做样片，再制作整片](http://127.0.0.1:3004/17-Pilot-First) | 7:32.200–8:01.267 | 29.067 秒 | 重做的时间和 token 成本，下一情境前 |
 | [18 先打样片再调整 · 风格 Skill 浏览](http://127.0.0.1:3004/18-Effect-Brief) | 8:01.267–8:28.867 | 27.6 秒 | 九张风格推荐卡淡出，进入单个 Skill 详解前 |
 | [19 风格拼板、样片翻面与艺术画廊](http://127.0.0.1:3004/19-Skill-Showcase) | 8:28.867–8:54.367 | 25.5 秒 | 解说语法展示结束，vox-director 字幕出现前 |
+| [20 Vox 制作流程与手绘、火柴人样片](http://127.0.0.1:3004/20-Director-Samples) | 8:54.367–9:16.400 | 22.033 秒 | 火柴人多风格展示结束，真人模板介绍前 |
 
 单段可用以下命令导出。
 
 ```powershell
-node examples/reference-opening/render.mjs --segment 19-Skill-Showcase
+node examples/reference-opening/render.mjs --segment 20-Director-Samples
 ```
 
-用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Skill-Showcase`。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Director-Samples`。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+
+第 20 段的动作和素材入口见[Vox 制作流程与手绘、火柴人样片](DIRECTOR-SAMPLES-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/director-samples-review/)可跳到样片缩右、六张步骤卡、手绘窗揭开、黑白窗转场及三种风格入场。
 
 第 19 段的动作节点与素材入口见[风格拼板、样片翻面与艺术画廊](SKILL-SHOWCASE-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/skill-showcase-review/)可跳到拼板展开、样片翻面、画框横移和语法卡亮边。
 

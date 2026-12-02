@@ -6,7 +6,7 @@ Remotion 动画素材库，当前收录 **31 个可复用组件**。包括透视
 
 组件设计、素材入库、公开导出和案例编排遵循 [组件边界约定](docs/COMPONENT-BOUNDARIES.md)。
 
-素材库顶部的「完整范例」可以按段号筛选、搜索和播放 61 个范例，覆盖参考片第 1–19 段。每张动作卡片都可以打开关联范例、替换说明和代码用法。见[完整范例说明](examples/component-examples/README.md)。
+素材库顶部的「完整范例」可以按段号筛选、搜索和播放 63 个范例，覆盖参考片第 1–20 段。每张动作卡片都可以打开关联范例、替换说明和代码用法。见[完整范例说明](examples/component-examples/README.md)。
 
 ## 本地运行
 
@@ -21,7 +21,7 @@ npm run dev
 
 此前的 24 项清单尚未完成逐项动作核实，不能作为已确认的复刻清单。见[核实更正记录](docs/reference-effects/README.md)。
 
-最新连续时间线到 8:54.367，覆盖 lemo-opuscar 和 huashu-art-motion 的风格样片与制作说明。场景与素材库共用组件实现，原片观察及分段预览见[参考片开头复原](examples/reference-opening/README.md)。
+最新连续时间线到 9:16.400，覆盖 Vox 六步制作流程、手绘样片与火柴人风格展示。场景与素材库共用组件实现，原片观察及分段预览见[参考片开头复原](examples/reference-opening/README.md)。
 
 ## 检查
 
