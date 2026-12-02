@@ -1,12 +1,12 @@
 import {Composition,Sequence} from 'remotion';
-import {PilotFilm} from './PilotScene';
+import {EffectBriefFilm} from './EffectBriefScene';
 import segments from './segments.json';
 
 type SegmentProps={startFrame:number;endFrame:number};
 
 const ReferenceSegment=({startFrame,endFrame}:SegmentProps)=>(
   <Sequence layout="none" showInTimeline={false} trimBefore={startFrame} durationInFrames={endFrame-startFrame}>
-    <PilotFilm/>
+    <EffectBriefFilm/>
   </Sequence>
 );
 

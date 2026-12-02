@@ -15,6 +15,7 @@ import {WhisperFilm} from '../../reference-opening/WhisperScene';
 import {SubtitleTimingFilm} from '../../reference-opening/SubtitleTimingScene';
 import {SkillDesignFilm} from '../../reference-opening/SkillDesignScene';
 import {PilotFilm} from '../../reference-opening/PilotScene';
+import {EffectBriefFilm} from '../../reference-opening/EffectBriefScene';
 import clips from './clips.json';
 
 export type ReferenceMotionExampleProps = {
@@ -23,6 +24,7 @@ export type ReferenceMotionExampleProps = {
   promptCopy?: readonly string[];
   handoffTitles?: readonly string[];
   stampLabel?: string;
+  instruction?: string;
 };
 
 const films: Record<string, ComponentType<Omit<ReferenceMotionExampleProps, 'clipId'>>> = {
@@ -41,6 +43,7 @@ const films: Record<string, ComponentType<Omit<ReferenceMotionExampleProps, 'cli
   '15-Subtitle-Timing': SubtitleTimingFilm,
   '16-Skill-Design': SkillDesignFilm,
   '17-Pilot-First': PilotFilm,
+  '18-Effect-Brief': EffectBriefFilm,
 };
 
 export const ReferenceMotionExample = ({clipId, ...options}: ReferenceMotionExampleProps) => {

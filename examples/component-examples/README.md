@@ -23,9 +23,9 @@
 | `CardEntrance` · 卡片入场 | 文字三路入卡 | [使用说明](./transcript-routing/README.md) · [入口](./transcript-routing/index.tsx) | 待用户确认 |
 | `TextFlip` · 文字翻转替换 | 脚本扫过与三处错词校正 | [使用说明](./script-correction/README.md) · [入口](./script-correction/index.tsx) | 待用户确认 |
 
-第 1–17 段可按段号在素材库查找。直接取自成片时间线的 38 个镜头见[完整动效范例](./reference-motions/README.md)及[独立入口](./reference-motions/index.tsx)。
+第 1–18 段可按段号在素材库查找。直接取自成片时间线的 40 个镜头见[完整动效范例](./reference-motions/README.md)及[独立入口](./reference-motions/index.tsx)。
 
-当前 56 个完整范例均具备独立入口、预览和替换说明。其中 46 个来自前 14 段。31 张组件卡均已关联至少一个范例。新增和延长的范例待用户视觉确认。
+当前 58 个完整范例均具备独立入口、预览和替换说明。其中 46 个来自前 14 段。31 张组件卡均已关联至少一个范例。新增和延长的范例待用户视觉确认。
 
 本站完整范例预览产物位于 `apps/catalog/public/examples/`，由对应案例的导出脚本生成。素材站仅引用范例元数据和预览文件，不另写案例动画，也不将固定组合重新导出为通用组件。
 

@@ -128,7 +128,7 @@ describe('pilot-first continuation', () => {
   it('retains the previous film through its last frame and starts with the warning', () => {
     clock.frame = skillDesignEndFrame - 1;
     expect(renderToStaticMarkup(<PilotFilm/>)).toBe(renderToStaticMarkup(<SkillDesignFilm/>));
-    expect(segments.at(-1)).toEqual({id: '17-Pilot-First', endFrame: pilotEndFrame});
+    expect(segments.find(segment => segment.id === '17-Pilot-First')?.endFrame).toBe(pilotEndFrame);
     expect(atPilot(skillDesignEndFrame).body.textContent).toContain('不过还是要特别提醒一下');
   });
 

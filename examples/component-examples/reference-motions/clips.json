@@ -931,5 +931,55 @@
       "先显示空槽，再随进度逐张填入",
       "进度条向右增长时，缩略图带向左滚动"
     ]
+  },
+  {
+    "id": "effect-brief-draft-feedback",
+    "segment": "18-Effect-Brief",
+    "startFrame": 14438,
+    "endFrame": 14827,
+    "posterFrame": 355,
+    "materialIds": [
+      "card-entrance"
+    ],
+    "name": "模糊需求、打叉反馈与样片调整",
+    "description": "模糊问号移到需求方上方，对方给出一句「你看着办」。两份预览依次被打叉，随后场记板带出样片窗口和三条调整滑杆。",
+    "useCases": [
+      "演示从模糊需求到样片确认",
+      "展示交付反馈与修改"
+    ],
+    "replaceable": [
+      "需求方对白与字幕",
+      "两份交付预览、样片窗口"
+    ],
+    "preserve": [
+      "模糊问号与需求方先入场",
+      "两次打叉分开，场记板之后才展示样片和滑杆"
+    ]
+  },
+  {
+    "id": "skill-wall-to-recommendations",
+    "segment": "18-Effect-Brief",
+    "startFrame": 14827,
+    "endFrame": 15266,
+    "posterFrame": 338,
+    "materialIds": [
+      "card-entrance",
+      "content-collapse",
+      "highlight-box"
+    ],
+    "name": "滚动素材窗口与九张风格推荐卡",
+    "description": "前景滚动窗口缩向中心，背后露出整面缩略图墙。选中的风格依次亮边、离开原槽并聚成两排推荐卡。",
+    "useCases": [
+      "展示参考风格",
+      "从密集的素材墙筛出推荐"
+    ],
+    "replaceable": [
+      "滚动窗口的内容视频",
+      "缩略图及推荐卡标题"
+    ],
+    "preserve": [
+      "窗口缩小后再描边选择",
+      "保留缩略图原槽位置和推荐卡错峰顺序"
+    ]
   }
 ]

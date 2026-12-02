@@ -163,7 +163,7 @@ describe('full examples associated with a standalone material',()=>{
 it('searches the complete gallery and starts only the selected preview',()=>{
   const {container}=render(<CompleteExampleGallery/>);
   const search=screen.getByRole('searchbox',{name:'搜索完整范例'});
-  expect(container.querySelectorAll('[data-material-example]')).toHaveLength(56);
+  expect(container.querySelectorAll('[data-material-example]')).toHaveLength(58);
   expect(container.querySelector('video')).toBeNull();
   fireEvent.change(search,{target:{value:'绕窗'}});
   expect(container.querySelectorAll('[data-material-example]')).toHaveLength(1);
