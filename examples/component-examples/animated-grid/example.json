@@ -1,0 +1,20 @@
+{
+  "id": "animated-grid",
+  "materialIds": ["highlight-box"],
+  "name": "八格动效展示 · 自带动画",
+  "description": "八个格子直接播放内置代码动画。卡片错峰入场，上排从左到右依次放大、提亮和描边。",
+  "useCases": ["无需视频素材的动效展板", "并排播放多种动画并逐个讲解"],
+  "replaceable": ["展板标题和单格名称", "单格文字、颜色或视频"],
+  "preserve": ["两排各四格，保留错峰入场", "上排从左到右聚焦，其他格子边变暗边继续播放"],
+  "reviewStatus": "pending",
+  "composition": {"id": "Example-Animated-Grid", "width": 1280, "height": 720, "fps": 30, "durationInFrames": 183, "posterFrame": 89},
+  "source": {
+    "entry": "examples/component-examples/animated-grid/index.tsx",
+    "component": "examples/component-examples/animated-grid/Example.tsx",
+    "exportName": "AnimatedGridExample",
+    "implementation": "examples/reference-opening/compositions/FormatGallery.tsx",
+    "guide": "examples/component-examples/animated-grid/README.md"
+  },
+  "preview": {"video": "/examples/animated-grid.mp4", "poster": "/examples/animated-grid.jpg", "guide": "/examples/animated-grid.md"},
+  "defaultProps": {}
+}

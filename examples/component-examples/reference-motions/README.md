@@ -1,6 +1,6 @@
-# 参考片第 1–18 段完整动效范例
+# 参考片第 1–19 段完整动效范例
 
-在素材库顶部或素材列表右侧点击「完整范例」，可以按原片段号筛选，也可以按镜头名字和用途搜索。下表列出直接复用原片时间线的 40 个短镜头，其余 18 个范例有各自的使用说明。每个预览从当前镜头的第 0 秒开始。
+在素材库顶部或素材列表右侧点击「完整范例」，可以按原片段号筛选，也可以按镜头名字和用途搜索。下表列出直接复用原片时间线的 42 个短镜头，其余范例有各自的使用说明。每个预览从当前镜头的第 0 秒开始。
 
 | 完整范例 | 可替换内容 | 需要沿用的动作 |
 | --- | --- | --- |
@@ -44,10 +44,12 @@
 | 时间轴回退，成本继续累计 | 时间码和缩略图在 `PilotTimeline.tsx` 替换，计数采样和值域在 `PilotCallouts.tsx` 调整。 | 轨道回退时保留时钟和 token 计数，后段数字变红。 |
 | 第 18 段 · 模糊需求、打叉反馈与样片调整 | 通过 `instruction` 和 `captionOverrides` 替换对白和字幕，预览媒体在 `EffectBriefConversation.tsx` 替换。 | 问号先移向需求方，两次红叉分开绘制，场记板出现后才切到样片和三条滑杆。 |
 | 第 18 段 · 滚动素材窗口与九张风格推荐卡 | 在 `EffectBriefGallery.tsx` 可替换窗口视频、缩略图图集及九个推荐名称。 | 滚动窗口缩小露出全墙，再依次描边并从原槽抬出选中的九张卡。 |
+| 第 19 段 · 66 张风格拼板与制作说明翻面 | 在 `SkillShowcase.tsx` 的 `LemoShowcase` 中替换图集、四段样片和 `Recipe` 文档条目。 | 拼板由叠放摊开，纪实、手绘、立体书依次起动。最后一扇窗口原位翻面。 |
+| 第 19 段 · 艺术画廊与四张语法卡依次亮边 | 在 `SkillShowcase.tsx` 的 `HuashuShowcase` 中替换画框内容、像素与绘画样片、语法窗和名称。 | 画框从右向左经过，中央样片先后接入。两排语法窗落位后上排从左至右逐张提亮。 |
 
 ## 使用与导出
 
-`clips.json` 记录每个镜头的 `clipId` 和原片帧区间。默认复用原镜头的内容与动作。第 15–18 段支持用 `captionOverrides` 替换字幕，键为原镜头字幕起始帧。前 14 段收录的镜头可按表中的入口调整原场景内容，也可从素材卡查看关联的通用动作参数。
+`clips.json` 记录每个镜头的 `clipId` 和原片帧区间。默认复用原镜头的内容与动作。第 15–19 段支持用 `captionOverrides` 替换字幕，键为原镜头字幕起始帧。前 14 段收录的镜头可按表中的入口调整原场景内容，也可从素材卡查看关联的通用动作参数。
 
 ```tsx
 import {ReferenceMotionExample} from './examples/component-examples/reference-motions/Example';
@@ -59,7 +61,7 @@ import {ReferenceMotionExample} from './examples/component-examples/reference-mo
 />
 ```
 
-[独立 Remotion 入口](./index.tsx)从案例时间线直接渲染。用以下命令在 Studio 打开这 40 个范例。
+[独立 Remotion 入口](./index.tsx)从案例时间线直接渲染。用以下命令在 Studio 打开这 42 个范例。
 
 ```powershell
 npx remotion studio examples/component-examples/reference-motions/index.tsx --public-dir=examples/reference-opening/public

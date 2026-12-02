@@ -16,6 +16,7 @@ import {SubtitleTimingFilm} from '../../reference-opening/SubtitleTimingScene';
 import {SkillDesignFilm} from '../../reference-opening/SkillDesignScene';
 import {PilotFilm} from '../../reference-opening/PilotScene';
 import {EffectBriefFilm} from '../../reference-opening/EffectBriefScene';
+import {SkillShowcaseFilm} from '../../reference-opening/SkillShowcaseScene';
 import clips from './clips.json';
 
 export type ReferenceMotionExampleProps = {
@@ -44,6 +45,7 @@ const films: Record<string, ComponentType<Omit<ReferenceMotionExampleProps, 'cli
   '16-Skill-Design': SkillDesignFilm,
   '17-Pilot-First': PilotFilm,
   '18-Effect-Brief': EffectBriefFilm,
+  '19-Skill-Showcase': SkillShowcaseFilm,
 };
 
 export const ReferenceMotionExample = ({clipId, ...options}: ReferenceMotionExampleProps) => {

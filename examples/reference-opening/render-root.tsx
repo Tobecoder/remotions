@@ -22,12 +22,14 @@ import {SubtitleTimingFilm,subtitleTimingEndFrame} from './SubtitleTimingScene';
 import {SkillDesignFilm,skillDesignEndFrame} from './SkillDesignScene';
 import {PilotFilm,pilotEndFrame} from './PilotScene';
 import {EffectBriefFilm,effectBriefEndFrame} from './EffectBriefScene';
+import {SkillShowcaseFilm,skillShowcaseEndFrame} from './SkillShowcaseScene';
 import {ReferenceSegments} from './ReferenceSegments';
 
 registerRoot(()=>(
   <>
     <ReferenceSegments/>
     <Composition id="Reference-Effect-Brief" component={EffectBriefFilm} width={1920} height={1080} fps={30} durationInFrames={effectBriefEndFrame}/>
+    <Composition id="Reference-Skill-Showcase" component={SkillShowcaseFilm} width={1920} height={1080} fps={30} durationInFrames={skillShowcaseEndFrame}/>
     <Composition id="Reference-Pilot" component={PilotFilm} width={1920} height={1080} fps={30} durationInFrames={pilotEndFrame}/>
     <Composition id="Reference-Skill-Design" component={SkillDesignFilm} width={1920} height={1080} fps={30} durationInFrames={skillDesignEndFrame}/>
     <Composition id="Reference-Subtitle-Timing" component={SubtitleTimingFilm} width={1920} height={1080} fps={30} durationInFrames={subtitleTimingEndFrame}/>

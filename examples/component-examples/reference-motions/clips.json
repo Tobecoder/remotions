@@ -981,5 +981,31 @@
       "窗口缩小后再描边选择",
       "保留缩略图原槽位置和推荐卡错峰顺序"
     ]
+  },
+  {
+    "id": "lemo-style-board-to-recipe",
+    "segment": "19-Skill-Showcase",
+    "startFrame": 15266,
+    "endFrame": 15624,
+    "posterFrame": 209,
+    "materialIds": ["card-entrance", "content-collapse"],
+    "name": "66 张风格拼板与制作说明翻面",
+    "description": "缩略图从叠放摊成 66 格。纪实、手绘和立体书预览接力出现，最后一张样片沿竖轴翻面，露出 STYLE.md。",
+    "useCases": ["用动图拼板展示风格集合", "从样片过渡到制作说明"],
+    "replaceable": ["风格缩略图图集", "窗内预览媒体", "文档四项说明与字幕"],
+    "preserve": ["先摊开拼板，再错开呈现三段样片", "翻面前后使用同一视窗和中线"]
+  },
+  {
+    "id": "huashu-art-styles-and-focus",
+    "segment": "19-Skill-Showcase",
+    "startFrame": 15624,
+    "endFrame": 16031,
+    "posterFrame": 311,
+    "materialIds": ["highlight-box"],
+    "name": "艺术画廊与四张语法卡依次亮边",
+    "description": "古典画框从右往左经过暗色展墙，像素、油画和睡莲先后登场。八张解说语法预览列成两排，上排四张从左到右提亮、放大并描边。",
+    "useCases": ["展示有顺序的风格样片", "从多预览网格切换当前讲解焦点"],
+    "replaceable": ["画框图集和中央样片", "语法窗视频、标签与字幕"],
+    "preserve": ["暗色展墙和画框先出现，再切中央样片", "每次只提亮一张，上排从左到右"]
   }
 ]

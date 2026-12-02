@@ -16,6 +16,7 @@ import impactRecoil from '../../../examples/component-examples/impact-recoil/exa
 import srtSync from '../../../examples/component-examples/srt-sync/example.json';
 import transcriptRouting from '../../../examples/component-examples/transcript-routing/example.json';
 import scriptCorrection from '../../../examples/component-examples/script-correction/example.json';
+import animatedGrid from '../../../examples/component-examples/animated-grid/example.json';
 import {referenceMotionExamples} from '../../../examples/component-examples/reference-motions/definition';
 import type {MaterialId} from './catalog';
 
@@ -45,6 +46,7 @@ const legacyExamples=[progressComparison,scriptDocument,cardSpotlight,documentFo
 export const materialExamples:readonly MaterialExample[]=[
   ...legacyExamples.map(example=>({...example,segment:legacySegments[example.id]})),
   ...referenceMotionExamples,
+  {...animatedGrid,segment:'19-Skill-Showcase'},
 ];
 export const exampleSegments=[...new Set(materialExamples.map(example=>example.segment))].sort();
 export const getMaterialExamples=(materialId:MaterialId)=>materialExamples.filter(example=>example.materialIds.includes(materialId));
