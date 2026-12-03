@@ -1241,5 +1241,44 @@
     "useCases": ["用一句话翻转讲解思路", "从旧方案切到下一节的问题"],
     "replaceable": ["卡片正反面、颜色、说明", "问题胶囊和字幕"],
     "preserve": ["正反面共用同一尺寸和中线", "翻面落稳后再弹出问题"]
+  },
+  {
+    "id": "sound-platform-cards-to-grid",
+    "segment": "26-Sound-Platforms",
+    "startFrame": 20142,
+    "endFrame": 20644,
+    "posterFrame": 431,
+    "materialIds": ["card-entrance"],
+    "name": "四个音效平台依次归入宫格",
+    "description": "每次先展示一个平台的前景大卡，其余平台逐张归入四个小格。Envato 和 Mixkit 的窗内录屏各自滚动。",
+    "useCases": ["依次带读多个网页后做并排汇总", "从近景预览过渡到四宫格"],
+    "replaceable": ["四张卡的名称、标签及窗内录屏", "宫格位置、停留时间与字幕"],
+    "preserve": ["始终让当前讲解卡占据前景", "同一张卡从大窗连续归位，最后组成四宫格"]
+  },
+  {
+    "id": "sound-license-cards-overlay",
+    "segment": "26-Sound-Platforms",
+    "startFrame": 20623,
+    "endFrame": 20723,
+    "posterFrame": 61,
+    "materialIds": ["card-entrance", "highlight-box"],
+    "name": "平台红框与三张授权卡错峰弹出",
+    "description": "Freesound 先亮红边，CC0、CC BY、CC BY-NC 三张授权卡随后覆盖在下排平台卡前。",
+    "useCases": ["补充多张卡的适用条件", "强调某个资源及其细分规则"],
+    "replaceable": ["目标卡与三项规则", "三种强调色和字幕"],
+    "preserve": ["目标平台先描边，规则卡依次出现", "上排仍可见，下排授权卡覆盖在平台卡前"]
+  },
+  {
+    "id": "sound-search-metadata-highlight",
+    "segment": "26-Sound-Platforms",
+    "startFrame": 20722,
+    "endFrame": 21165,
+    "posterFrame": 417,
+    "materialIds": ["card-entrance", "highlight-box"],
+    "name": "波形转灰与搜索字段逐条亮边",
+    "description": "左侧搜索结果持续滚动。右侧三个模型标签与波形出现，青色波形变灰后，文件名、标签、说明文字逐条亮边。",
+    "useCases": ["说明音频素材如何按文字检索", "对照搜索录屏和判断依据"],
+    "replaceable": ["搜索录屏、模型名、波形", "三条字段、提示与字幕"],
+    "preserve": ["搜索窗持续播放，先看波形再强调文字", "字段自上而下点亮，亮起后保留边框"]
   }
 ]

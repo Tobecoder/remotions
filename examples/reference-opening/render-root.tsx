@@ -29,6 +29,7 @@ import {SkillCollectionFilm,skillCollectionEndFrame} from './SkillCollectionScen
 import {SkillAdjustmentFilm,skillAdjustmentEndFrame} from './SkillAdjustmentScene';
 import {SkillLessonsFilm,skillLessonsEndFrame} from './SkillLessonsScene';
 import {SoundSelectionFilm,soundSelectionEndFrame} from './SoundSelectionScene';
+import {SoundPlatformsFilm,soundPlatformsEndFrame} from './SoundPlatformsScene';
 import {ReferenceSegments} from './ReferenceSegments';
 
 registerRoot(()=>(
@@ -42,6 +43,7 @@ registerRoot(()=>(
     <Composition id="Reference-Skill-Adjustment" component={SkillAdjustmentFilm} width={1920} height={1080} fps={30} durationInFrames={skillAdjustmentEndFrame}/>
     <Composition id="Reference-Skill-Lessons" component={SkillLessonsFilm} width={1920} height={1080} fps={30} durationInFrames={skillLessonsEndFrame}/>
     <Composition id="Reference-Sound-Selection" component={SoundSelectionFilm} width={1920} height={1080} fps={30} durationInFrames={soundSelectionEndFrame}/>
+    <Composition id="Reference-Sound-Platforms" component={SoundPlatformsFilm} width={1920} height={1080} fps={30} durationInFrames={soundPlatformsEndFrame}/>
     <Composition id="Reference-Pilot" component={PilotFilm} width={1920} height={1080} fps={30} durationInFrames={pilotEndFrame}/>
     <Composition id="Reference-Skill-Design" component={SkillDesignFilm} width={1920} height={1080} fps={30} durationInFrames={skillDesignEndFrame}/>
     <Composition id="Reference-Subtitle-Timing" component={SubtitleTimingFilm} width={1920} height={1080} fps={30} durationInFrames={subtitleTimingEndFrame}/>

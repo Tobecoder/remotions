@@ -84,7 +84,7 @@ const DecisionFace = ({lead, word, detail, dark = false}: {lead: string; word: s
     <div style={{position: 'absolute', top: 124, left: 0, right: 0, color: dark ? '#83c6c6' : muted, fontSize: 13}}>{detail}</div>
   </div>;
 
-const Decision = ({frame}: {frame: number}) => {
+export const SoundDecision = ({frame}: {frame: number}) => {
   const out = 1 - during(frame, 20132, 20143);
   return <div data-sound-decision style={{...absolute, opacity: out}}>
     <div style={{position: 'absolute', left: 0, right: 0, top: 86, textAlign: 'center', color: '#268a8e',
@@ -106,5 +106,5 @@ export const SoundSelectionStage = ({frame}: {frame: number}) => <>
   {frame < 19917 && <SoundSteps frame={frame} opacity={1 - during(frame, 19909, 19917)}/>}
   {frame < soundAgentDockFrame && <AgentHearing frame={frame}/>}
   {frame >= 19764 && frame < 19917 && <Verdict frame={frame}/>}
-  {frame >= soundDecisionStart && <Decision frame={frame}/>}
+  {frame >= soundDecisionStart && <SoundDecision frame={frame}/>}
 </>;
