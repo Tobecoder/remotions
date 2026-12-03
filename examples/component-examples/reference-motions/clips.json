@@ -1280,5 +1280,57 @@
     "useCases": ["说明音频素材如何按文字检索", "对照搜索录屏和判断依据"],
     "replaceable": ["搜索录屏、模型名、波形", "三条字段、提示与字幕"],
     "preserve": ["搜索窗持续播放，先看波形再强调文字", "字段自上而下点亮，亮起后保留边框"]
+  },
+  {
+    "id": "sound-tags-orbit-and-folder",
+    "segment": "27-Sound-Library-Finale",
+    "startFrame": 21165,
+    "endFrame": 21433,
+    "posterFrame": 220,
+    "materialIds": ["file-into-container"],
+    "name": "音效标签绕圈与收进文件夹",
+    "description": "十个常用音效标签错峰成环，围着若隐若现的文件夹转动，随后逐个飞进文件夹。",
+    "useCases": ["把分类标签集中归档", "从零散素材过渡到个人资料库"],
+    "replaceable": ["标签、顺序和环形半径", "文件夹图案、标题和字幕"],
+    "preserve": ["标签先围成一圈，文件夹随后出现", "标签汇入时经过文件夹口，消失于前片后"]
+  },
+  {
+    "id": "sound-index-rows-and-benefits",
+    "segment": "27-Sound-Library-Finale",
+    "startFrame": 21431,
+    "endFrame": 21751,
+    "posterFrame": 276,
+    "materialIds": ["card-entrance"],
+    "name": "音效条目逐行登记与三条收益",
+    "description": "右侧索引卡出现后，五行文件名、标签和用法依次填入。首尾两行强调，底部三条收益错峰弹出。",
+    "useCases": ["展示素材命名和用途标注", "用简短条目收束一项建议"],
+    "replaceable": ["文件名、标签及用途", "强调行、三条收益与字幕"],
+    "preserve": ["保留左侧文件夹与右侧索引的对应", "先填表，再强调条目和显示收益"]
+  },
+  {
+    "id": "editor-sound-share-cards",
+    "segment": "27-Sound-Library-Finale",
+    "startFrame": 21747,
+    "endFrame": 21934,
+    "posterFrame": 143,
+    "materialIds": ["card-entrance"],
+    "name": "剪辑师清单七张竖卡错峰入场",
+    "description": "右侧七张竖版清单依次落入两排，卡片保持轻微倾斜。左侧短提示随后浮出。",
+    "useCases": ["陈列社媒封面或外部参考", "以多个竖图结束一段资料推荐"],
+    "replaceable": ["七张竖卡素材、旋转角度和坐标", "主标题、短提示与字幕"],
+    "preserve": ["上排四张先走，下排三张跟进", "右侧卡组落位后再显示左侧提示"]
+  },
+  {
+    "id": "finale-five-layer-recap",
+    "segment": "27-Sound-Library-Finale",
+    "startFrame": 21933,
+    "endFrame": 22037,
+    "posterFrame": 76,
+    "materialIds": ["perspective-panel"],
+    "name": "五层透视卡与片尾回顾",
+    "description": "两行片尾标题与五层透视卡依次出现，右侧标签标回脚本、素材、旁白和 SRT、制作视频和 Skill、音效。",
+    "useCases": ["回顾带有多个章节的讲解视频", "将制作步骤收束成片尾画面"],
+    "replaceable": ["标题和片尾说明", "五张透视卡内容与右侧标签"],
+    "preserve": ["卡片由底层到顶层展开", "五条引线与各层右边缘对齐，最后停留在完整叠层"]
   }
 ]

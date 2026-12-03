@@ -26,6 +26,7 @@ const scenes: Record<string, string> = {
   '24-Skill-Lessons': 'SkillLessonsScene',
   '25-Sound-Selection': 'SoundSelectionScene',
   '26-Sound-Platforms': 'SoundPlatformsScene',
+  '27-Sound-Library-Finale': 'SoundLibraryFinaleScene',
 };
 
 export const referenceMotionExamples = clips.map(({id, segment, startFrame, endFrame, posterFrame, ...metadata}) => ({

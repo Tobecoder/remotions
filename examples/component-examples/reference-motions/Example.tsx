@@ -24,6 +24,7 @@ import {SkillAdjustmentFilm} from '../../reference-opening/SkillAdjustmentScene'
 import {SkillLessonsFilm} from '../../reference-opening/SkillLessonsScene';
 import {SoundSelectionFilm} from '../../reference-opening/SoundSelectionScene';
 import {SoundPlatformsFilm} from '../../reference-opening/SoundPlatformsScene';
+import {SoundLibraryFinaleFilm} from '../../reference-opening/SoundLibraryFinaleScene';
 import clips from './clips.json';
 
 export type ReferenceMotionExampleProps = {
@@ -60,6 +61,7 @@ const films: Record<string, ComponentType<Omit<ReferenceMotionExampleProps, 'cli
   '24-Skill-Lessons': SkillLessonsFilm,
   '25-Sound-Selection': SoundSelectionFilm,
   '26-Sound-Platforms': SoundPlatformsFilm,
+  '27-Sound-Library-Finale': SoundLibraryFinaleFilm,
 };
 
 export const ReferenceMotionExample = ({clipId, ...options}: ReferenceMotionExampleProps) => {

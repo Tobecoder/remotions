@@ -1,6 +1,6 @@
-# 参考片第 1–26 段完整动效范例
+# 参考片第 1–27 段完整动效范例
 
-在素材库顶部或素材列表右侧点击「完整范例」，可以按原片段号筛选，也可以按镜头名字和用途搜索。下表列出直接复用原片时间线的 63 个短镜头，其余范例有各自的使用说明。每个预览从当前镜头的第 0 秒开始。
+在素材库顶部或素材列表右侧点击「完整范例」，可以按原片段号筛选，也可以按镜头名字和用途搜索。下表列出直接复用原片时间线的 67 个短镜头，其余范例有各自的使用说明。每个预览从当前镜头的第 0 秒开始。
 
 | 完整范例 | 可替换内容 | 需要沿用的动作 |
 | --- | --- | --- |
@@ -67,10 +67,14 @@
 | 第 26 段 · 四个音效平台依次归入宫格 | 在 `SoundPlatforms.tsx` 的 `platforms` 替换平台名称、大小标签、素材和落位坐标。 | 每次一个大卡居前。它归位时，后一个大卡才接入。 |
 | 第 26 段 · 平台红框与三张授权卡错峰弹出 | 在 `PlatformGallery` 和 `licenses` 调整目标卡、标签、颜色及出现时间。 | 四卡归位后先描绘目标卡的红边，再依次弹出前景的三项授权。 |
 | 第 26 段 · 波形转灰与搜索字段逐条亮边 | 在 `SearchEvidence` 和 `SearchWaveform` 替换搜索录屏、波形、模型和字段。 | 左侧保持录屏。右边波形退灰后，从上往下依次亮边。 |
+| 第 27 段 · 音效标签绕圈与收进文件夹 | 在 `SoundLibraryFinale.tsx` 的 `tagData` 和 `Folder` 替换标签、文件夹及收纳节奏。 | 标签先成环，文件夹出现后再飞进开口。 |
+| 第 27 段 · 音效条目逐行登记与三条收益 | 在 `SoundIndex` 替换索引条目与三条收益，可改强调行。 | 文件夹与索引保留左右排布，先成表再强调。 |
+| 第 27 段 · 剪辑师清单七张竖卡错峰入场 | 在 `EditorShares` 替换竖版封面、位置、倾角及提示。 | 保留上下两排错峰和卡组落稳后才出现的提示。 |
+| 第 27 段 · 五层透视卡与片尾回顾 | 在 `ClosingDeck` 和 `layers` 替换片尾标题、各层内容与标签。 | 从底到顶按层铺开，再显出与各层对齐的标签。 |
 
 ## 使用与导出
 
-`clips.json` 记录每个镜头的 `clipId` 和原片帧区间。默认复用原镜头的内容与动作。第 15–26 段支持用 `captionOverrides` 替换字幕，键为原镜头字幕起始帧。前 14 段收录的镜头可按表中的入口调整原场景内容，也可从素材卡查看关联的通用动作参数。
+`clips.json` 记录每个镜头的 `clipId` 和原片帧区间。默认复用原镜头的内容与动作。第 15–27 段支持用 `captionOverrides` 替换字幕，键为原镜头字幕起始帧。前 14 段收录的镜头可按表中的入口调整原场景内容，也可从素材卡查看关联的通用动作参数。
 
 ```tsx
 import {ReferenceMotionExample} from './examples/component-examples/reference-motions/Example';
@@ -82,7 +86,7 @@ import {ReferenceMotionExample} from './examples/component-examples/reference-mo
 />
 ```
 
-[独立 Remotion 入口](./index.tsx)从案例时间线直接渲染。用以下命令在 Studio 打开这 63 个范例。
+[独立 Remotion 入口](./index.tsx)从案例时间线直接渲染。用以下命令在 Studio 打开这 67 个范例。
 
 ```powershell
 npx remotion studio examples/component-examples/reference-motions/index.tsx --public-dir=examples/reference-opening/public

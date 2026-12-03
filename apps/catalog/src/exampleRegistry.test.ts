@@ -10,7 +10,7 @@ const local=(path:string)=>fileURLToPath(new URL(path,repository));
 
 describe('complete example registry',()=>{
   it('links a real material to its original composition, copy settings and usage guide',()=>{
-    expect(materialExamples).toHaveLength(82);
+    expect(materialExamples).toHaveLength(86);
     expect(new Set(materialExamples.map(example=>example.id)).size).toBe(materialExamples.length);
     for(const example of materialExamples){
       expect(example.materialIds.length).toBeGreaterThan(0);
@@ -27,7 +27,7 @@ describe('complete example registry',()=>{
       expect(getExampleUsage(example)).toContain(example.source.exportName);
     }
   });
-  it('covers all twenty-six original segments, with forty-six examples from the first fourteen',()=>{
+  it('covers all twenty-seven original segments, with forty-six examples from the first fourteen',()=>{
     const openingSegments=new Set(segments.slice(0,14).map(segment=>segment.id));
     expect(exampleSegments).toEqual(segments.map(segment=>segment.id));
     expect(materialExamples.filter(example=>openingSegments.has(example.segment))).toHaveLength(46);
@@ -70,12 +70,13 @@ describe('complete example registry',()=>{
       'skill-document-to-methods','code-and-waveform-sound-demo','sound-tools-window-and-tags',
       'agent-audio-ears-and-evaluation','synthesize-to-find-card-flip',
       'sound-platform-cards-to-grid','sound-license-cards-overlay','sound-search-metadata-highlight',
+      'sound-index-rows-and-benefits','editor-sound-share-cards',
     ]);
     expect(getMaterialExamples('focus-layer').map(example=>example.id)).toEqual(['document-focus-gallery']);
     expect(getMaterialExamples('agent-pipeline').map(example=>example.id)).toEqual(['preparation-cards']);
     expect(getMaterialExamples('typewriter-comparison').map(example=>example.id)).toEqual(['writing-comparison']);
     expect(getMaterialExamples('text-flip').map(example=>example.id)).toEqual(['script-correction']);
-    expect(getMaterialExamples('file-into-container').map(example=>example.id)).toEqual(['material-filing']);
+    expect(getMaterialExamples('file-into-container').map(example=>example.id)).toEqual(['material-filing','sound-tags-orbit-and-folder']);
     expect(getMaterialExamples('drop-card').map(example=>example.id)).toEqual(['drop-cards','narration-document-flight']);
     expect(getMaterialExamples('impact-recoil').map(example=>example.id)).toEqual(['impact-recoil','microphone-tag-scatter']);
     expect(getMaterialExamples('stamp-impact').map(example=>example.id)).toEqual(['temperature-stamp']);
@@ -89,7 +90,7 @@ describe('complete example registry',()=>{
     expect(getMaterialExamples('fan-card-deck').map(example=>example.id)).toEqual(['scene-thumbnail']);
     expect(getMaterialExamples('blurred-collage').map(example=>example.id)).toEqual(['opening-layer-explosion']);
     expect(getMaterialExamples('perspective-panel').map(example=>example.id)).toEqual([
-      'opening-layer-explosion','subtitle-timing-adjustment','sound-chapter-layered-deck',
+      'opening-layer-explosion','subtitle-timing-adjustment','sound-chapter-layered-deck','finale-five-layer-recap',
     ]);
     for(const id of ['audio-pulse-badge','chapter-card-row'] as const){
       expect(getMaterialExamples(id).map(example=>example.id)).toEqual(['chapter-audio-overview']);

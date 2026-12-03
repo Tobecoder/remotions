@@ -90,7 +90,7 @@ const chapter = {number: 'CHAPTER 05 / 05', title: '音效', description: '合�
 const projection = {ax: .492, ay: .257, bx: -.435, by: .235};
 const audioBlocks = [23, 32, 34, 27, 29, 41, 24];
 
-const AudioBlocks = ({muted = false}: {muted?: boolean}) => <div style={{height: '100%', display: 'flex',
+export const AudioBlocks = ({muted = false}: {muted?: boolean}) => <div style={{height: '100%', display: 'flex',
   alignItems: 'center', justifyContent: 'center', gap: muted ? 21 : 6}}>
   {audioBlocks.map((width, index) => <span key={index} style={{width: muted ? 12 : width,
     height: muted ? 13 : 33, borderRadius: muted ? 2 : 6, background: index % 2 ? ink : red}}/>)}

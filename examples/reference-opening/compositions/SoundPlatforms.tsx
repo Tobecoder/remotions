@@ -124,7 +124,7 @@ const SearchWaveform = ({frame}: {frame: number}) => {
   </div>;
 };
 
-const SearchEvidence = ({frame}: {frame: number}) => <div data-sound-search style={{...absolute, opacity: during(frame, 20723, 20738)}}>
+export const SearchEvidence = ({frame}: {frame: number}) => <div data-sound-search style={{...absolute, opacity: during(frame, 20723, 20738)}}>
   <div style={{position: 'absolute', left: 45, top: 103, color: muted, fontSize: 17, fontWeight: 800}}>甩给 Agent，就能找到最合适的？</div>
   <div style={{position: 'absolute', left: 44, top: 126, fontSize: 33, color: ink, lineHeight: '40px',
     fontWeight: 900, opacity: during(frame, 20868, 20880)}}>也未必</div>

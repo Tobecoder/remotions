@@ -1,6 +1,6 @@
-# 原片开头到 11:45.500 · Remotion 分段预览
+# 原片开头到 12:14.567 · Remotion 分段预览
 
-[打开 Studio](http://localhost:3004/01-Opening-Principle)。每段从自己的第 0 秒开始。每段至少 20 秒，超过 20 秒后在完整的讲解或章节节点结束；相邻短镜头合并，保留原有画面和节奏，不用停帧或重复画面凑时长。
+[Studio 全片时间线](http://127.0.0.1:3004/Reference-Full-Film)和 27 个独立分段共用案例实现。每段从自己的第 0 秒开始，段长至少 20 秒，结束在完整的讲解或章节节点。
 
 | 分段 | 对应原片区间 | 时长 | 结束节点 |
 | --- | --- | --- | --- |
@@ -30,14 +30,17 @@
 | [24 Skill 文档摘录与音效方案](http://127.0.0.1:3004/24-Skill-Lessons) | 10:30.667–10:50.867 | 20.2 秒 | 音效工具收进第二格，第三步画面出现前 |
 | [25 Agent 双耳接入与音效选择](http://127.0.0.1:3004/25-Sound-Selection) | 10:50.867–11:11.400 | 20.533 秒 | 「去哪里找呢」结束，第一张平台卡出现前 |
 | [26 音效平台、授权与文字筛选](http://127.0.0.1:3004/26-Sound-Platforms) | 11:11.400–11:45.500 | 34.1 秒 | 三条文字字段亮边，进入个人音效库建议前 |
+| [27 个人音效库与片尾](http://127.0.0.1:3004/27-Sound-Library-Finale) | 11:45.500–12:14.567 | 29.067 秒 | 原片结束 |
 
 单段可用以下命令导出。
 
 ```powershell
-node examples/reference-opening/render.mjs --segment 26-Sound-Platforms
+node examples/reference-opening/render.mjs --segment 27-Sound-Library-Finale
 ```
 
-用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Sound-Platforms`。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与 `Reference-Full-Film` 对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+
+第 27 段见[个人音效库与片尾](SOUND-LIBRARY-FINALE-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/sound-library-finale-review/)可跳到标签收进目录、索引成表、七张清单封面和五层透视片尾。
 
 第 26 段见[音效平台、授权与文字筛选](SOUND-PLATFORMS-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/sound-platforms-review/)可跳到四卡归位、Freesound 描边、授权卡、波形退灰和三个字段。
 
