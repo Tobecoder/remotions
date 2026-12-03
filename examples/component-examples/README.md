@@ -23,9 +23,9 @@
 | `CardEntrance` · 卡片入场 | 文字三路入卡 | [使用说明](./transcript-routing/README.md) · [入口](./transcript-routing/index.tsx) | 待用户确认 |
 | `TextFlip` · 文字翻转替换 | 脚本扫过与三处错词校正 | [使用说明](./script-correction/README.md) · [入口](./script-correction/index.tsx) | 待用户确认 |
 
-第 1–20 段可按段号在素材库查找。直接取自成片时间线的 44 个镜头见[完整动效范例](./reference-motions/README.md)及[独立入口](./reference-motions/index.tsx)。
+第 1–21 段可按段号在素材库查找。直接取自成片时间线的 47 个镜头见[完整动效范例](./reference-motions/README.md)及[独立入口](./reference-motions/index.tsx)。
 
-当前 63 个完整范例均具备独立入口、预览和替换说明。其中 46 个来自前 14 段。31 张组件卡均已关联至少一个范例。新增和延长的范例待用户视觉确认。
+当前 66 个完整范例均具备独立入口、预览和替换说明。其中 46 个来自前 14 段。32 张组件卡均已关联至少一个范例。新增和延长的范例待用户视觉确认。
 
 [八格动效展示 · 自带动画](./animated-grid/README.md)沿用第 19 段的错峰入场和逐格亮边。八格都有内置代码动画，支持逐格替换文字、颜色和视频。
 

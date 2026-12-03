@@ -1033,5 +1033,44 @@
     "useCases": ["并排对比两种讲解方式", "由主样片扩展为多种风格展示"],
     "replaceable": ["手绘和火柴人样片", "小窗、风格标题与底部字幕"],
     "preserve": ["手绘左窗先出现，右窗稍后揭开", "三张样片从主窗同一区域起飞，各自转正落位"]
+  },
+  {
+    "id": "motiontemplates-wide-to-portrait",
+    "segment": "21-Template-Showcase",
+    "startFrame": 16692,
+    "endFrame": 16975,
+    "posterFrame": 272,
+    "materialIds": ["content-collapse"],
+    "name": "真人模板横窗转竖版双窗",
+    "description": "横版口播窗从深色百万计数切到浅色讲解画面，随后倾转收窄。第一扇竖窗先在中央落位，再向左让出第二扇窗。",
+    "useCases": ["横竖版效果对比", "同组口播模板展示"],
+    "replaceable": ["横版和竖版窗内视频", "终端名称和字幕"],
+    "preserve": ["横窗先倾转并收窄", "第一扇竖窗先出现，再向左让位"]
+  },
+  {
+    "id": "shotcraft-deck-and-count",
+    "segment": "21-Template-Showcase",
+    "startFrame": 16975,
+    "endFrame": 17250,
+    "posterFrame": 235,
+    "materialIds": ["card-entrance", "content-collapse"],
+    "name": "镜头卡从牌堆展开与计数",
+    "description": "牌堆从中央移到右侧，十张卡依次翻入两排并各自播放。红字增至 150，右侧牌堆同步变厚。",
+    "useCases": ["多样片陈列", "展示项目的镜头或模板数量"],
+    "replaceable": ["牌堆封面和十段样片", "计数、名称与字幕"],
+    "preserve": ["牌堆先移右，卡片从同一处依次飞出", "画面落位后计数，牌堆随计数变厚"]
+  },
+  {
+    "id": "mg-gallery-diagonal-wipes",
+    "segment": "21-Template-Showcase",
+    "startFrame": 17250,
+    "endFrame": 17466,
+    "posterFrame": 143,
+    "materialIds": ["diagonal-wipe"],
+    "name": "MG 风格样片连续斜切",
+    "description": "玻璃态样片先完整播放，插画、2.5D、3D、图形、动态排版与拼贴沿同一斜边轮流揭示。",
+    "useCases": ["同一视窗轮播风格", "用斜向擦入切换画面"],
+    "replaceable": ["每个风格的窗口内容和角标", "转场时长和斜边角度"],
+    "preserve": ["切换期间窗口边框保持落位", "新画面沿斜边接替旧画面"]
   }
 ]

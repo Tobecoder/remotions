@@ -63,3 +63,5 @@ export {TextFlip} from './TextFlip';
 export type {TextFlipProps} from './TextFlip';
 export {FocusLayer} from './FocusLayer';
 export type {FocusLayerProps} from './FocusLayer';
+export {DiagonalWipe} from './DiagonalWipe';
+export type {DiagonalWipeProps} from './DiagonalWipe';

@@ -20,15 +20,17 @@ const clip = {
   'water-lilies': [15821, 15847],
 } as const;
 
-export const Sample = ({name, frame, range, resolveAsset = asset}: {
+export const Sample = ({name, frame, range, resolveAsset = asset, objectFit}: {
   name: string; frame: number; range: readonly [number, number]; resolveAsset?: (file: string) => string;
+  objectFit?: CSSProperties['objectFit'];
 }) => {
   const [start, end] = range;
+  const style = objectFit === undefined ? mediaStyle : {...mediaStyle, objectFit};
   if (frame < start || frame >= end) {
-    return <Img src={resolveAsset(`${name}-${frame < start ? 'first' : 'last'}.jpg`)} alt="" style={mediaStyle}/>;
+    return <Img src={resolveAsset(`${name}-${frame < start ? 'first' : 'last'}.jpg`)} alt="" style={style}/>;
   }
   return <Sequence from={start} durationInFrames={end - start} layout="none" showInTimeline={false}>
-    <OffthreadVideo muted src={resolveAsset(`${name}.mp4`)} style={mediaStyle}/>
+    <OffthreadVideo muted src={resolveAsset(`${name}.mp4`)} style={style}/>
   </Sequence>;
 };
 

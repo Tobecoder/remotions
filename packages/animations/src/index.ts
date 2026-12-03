@@ -61,3 +61,5 @@ export {TextFlip} from './reference-opening/TextFlip';
 export type {TextFlipProps} from './reference-opening/TextFlip';
 export {FocusLayer} from './reference-opening/FocusLayer';
 export type {FocusLayerProps} from './reference-opening/FocusLayer';
+export {DiagonalWipe} from './reference-opening/DiagonalWipe';
+export type {DiagonalWipeProps} from './reference-opening/DiagonalWipe';

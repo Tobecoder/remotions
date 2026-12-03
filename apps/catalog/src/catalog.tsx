@@ -1,6 +1,6 @@
 export type CategoryId = 'audio' | 'captions' | 'charts' | 'backgrounds' | 'effects' | 'layouts' | 'overlays' | 'storytelling' | 'text-effects';
 export type CatalogCategory = {id: CategoryId; name: string};
-export type MaterialId = 'perspective-panel' | 'exploded-layers' | 'fan-card-deck' | 'chapter-heading' | 'blurred-collage' | 'audio-pulse-badge' | 'chapter-card-row' | 'branching-paths' | 'content-collapse' | 'target-reticle' | 'constraint-switches' | 'card-entrance' | 'drop-card' | 'impact-recoil' | 'stamp-impact' | 'focus-layer' | 'tethered-motion' | 'rising-curve' | 'constraint-release' | 'agent-pipeline' | 'typewriter-comparison' | 'text-flip' | 'card-spotlight' | 'progress-row' | 'filmstrip-progress' | 'usage-meter' | 'token-bowl' | 'file-into-container' | 'document-window' | 'highlight-box' | 'collapsing-title';
+export type MaterialId = 'perspective-panel' | 'exploded-layers' | 'fan-card-deck' | 'chapter-heading' | 'blurred-collage' | 'audio-pulse-badge' | 'chapter-card-row' | 'branching-paths' | 'content-collapse' | 'target-reticle' | 'constraint-switches' | 'card-entrance' | 'drop-card' | 'impact-recoil' | 'stamp-impact' | 'focus-layer' | 'tethered-motion' | 'rising-curve' | 'constraint-release' | 'agent-pipeline' | 'typewriter-comparison' | 'text-flip' | 'card-spotlight' | 'progress-row' | 'filmstrip-progress' | 'usage-meter' | 'token-bowl' | 'file-into-container' | 'document-window' | 'highlight-box' | 'collapsing-title' | 'diagonal-wipe';
 export type CatalogItem = {id: MaterialId; category: CategoryId; name: string; component: string; description: string; usage: string; durationInFrames: number; posterFrame: number; code: string};
 
 export const categories: CatalogCategory[] = [
@@ -16,6 +16,10 @@ export const categories: CatalogCategory[] = [
 ];
 
 export const catalog: CatalogItem[] = [
+  {id:'diagonal-wipe',category:'layouts',name:'斜切换场',component:'DiagonalWipe',description:'新画面沿一条斜边接替旧画面。两个画面、切换进度、方向和斜度可独立设置',usage:'风格轮播 · 同窗换场',durationInFrames:105,posterFrame:47,code:`import {DiagonalWipe} from '@remotions/animations';
+
+<DiagonalWipe progress={progress} slant={30} direction="left-to-right"
+  from={<PreviousShot/>} to={<NextShot/>} />`},
   {id:'stamp-impact',category:'effects',name:'盖章回弹',component:'StampImpact',description:'印章压下时快速缩小，短暂压缩后回弹归位。文字、位置、颜色和进度可换',usage:'结果确认 · 章节结论',durationInFrames:105,posterFrame:66,code:`import {StampImpact} from '@remotions/animations';
 
 {frame >= stampAt && <StampImpact progress={(frame - stampAt) / 8} x={327} y={191}

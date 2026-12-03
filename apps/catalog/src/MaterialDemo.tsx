@@ -3,7 +3,7 @@ import {AudioPulseBadge, BlurredCollage, BranchingPaths, ChapterCardRow, Chapter
 import {pathCardLayout} from '../../../packages/animations/src/reference-opening/continuation-motion';
 import {clamp, during, tiltedPose} from '../../../packages/animations/src/reference-opening/motion';
 import type {MaterialId} from './catalog';
-import {AgentPipeline,TypewriterComparison,TextFlip,CardSpotlight,ProgressRow,FilmstripProgress,UsageMeter,TokenBowl,FileIntoContainer,DocumentWindow,HighlightBox,CollapsingTitle,StampImpact} from '../../../packages/animations/src';
+import {AgentPipeline,TypewriterComparison,TextFlip,CardSpotlight,ProgressRow,FilmstripProgress,UsageMeter,TokenBowl,FileIntoContainer,DocumentWindow,HighlightBox,CollapsingTitle,StampImpact,DiagonalWipe} from '../../../packages/animations/src';
 import {PreparationArtwork} from '../../../packages/animations/src/reference-opening/PreparationArtwork';
 import {PanelScroll,LiveWaveform,LiveTimeline,LiveCaptionLines} from '../../../packages/animations/src/reference-opening/LivePanelContent';
 import {NeuronPreview} from '../../../packages/animations/src/reference-opening/NeuronPreview';
@@ -129,6 +129,14 @@ export const MaterialDemo=({id}:{id:MaterialId})=>{
     case 'file-into-container':content=<FilingDemo time={time}/>;break;
     case 'token-bowl':content=<TokenBowl time={time} startAt={.3} count={20} x={260} y={110} width={280}/>;break;
     case 'document-window':content=<DocumentWindow x={200} y={80} width={400} height={290} title="操作指南" enterProgress={during(time,0,.4)} scrollProgress={during(time,.8,4.4)} scrollDistance={240}><div style={{padding:'12px 24px',fontSize:10,lineHeight:'18px',color:'#484d55'}}><div style={{fontSize:15,fontWeight:700,marginBottom:10}}>把操作步骤整理清楚</div>{Array.from({length:20},(_,i)=><p key={i} style={{margin:'0 0 4px'}}>第 {i+1} 步：准备内容，核对信息，再展示当前要完成的操作。</p>)}</div></DocumentWindow>;break;
+    case 'diagonal-wipe':content=<DiagonalWipe progress={during(time,.85,2.25)} slant={30}
+      style={{position:'absolute',left:126,top:69,width:548,height:312,borderRadius:12,boxShadow:'0 8px 22px #28293826'}}
+      from={<div style={{position:'absolute',inset:0,display:'grid',placeItems:'center',background:'#332c86'}}>
+        <div style={{width:156,height:156,borderRadius:'50%',background:'#ff985e',transform:`translateY(${10*Math.sin(time*3)}px)`}}/>
+      </div>}
+      to={<div style={{position:'absolute',inset:0,display:'grid',placeItems:'center',background:'#dbe9de'}}>
+        <div style={{width:140,height:140,borderRadius:12,background:'#0e6757',transform:`rotate(${42+time*8}deg)`}}/>
+      </div>}/>;break;
     case 'highlight-box':content=<><div style={{position:'absolute',left:200,top:80,width:400,height:280,borderRadius:10,overflow:'hidden',boxShadow:'0 8px 17px #33363c1d'}}><DemoDocument title="需要关注的区域"/></div><HighlightBox progress={during(time,.5,1.2)} x={220} y={174} width={350} height={94} color="#409eff" shadowColor="#409eff22"/></>;break;
     case 'collapsing-title':content=<CollapsingTitle progress={during(time,1.2,2.2)} title="核心概念" lead="接下来说明" description="先展开讲清楚" compactDescription="归纳为一条要点" from={{x:140,y:220}} to={{x:100,y:120}}/>;break;
     case 'typewriter-comparison':content=<TypewriterComparison time={time} heading="两种方案，对照来看" left={{label:'方案 A',columnTitle:'方案 A',text:'先提出问题。\n再给出一个例子。\n最后归纳结论。',thumbnail:<PreparationArtwork kind={0}/>,compactTitle:'方案 A',compactDescription:'从问题到结论'}} right={{label:'方案 B',columnTitle:'方案 B',text:'先展示具体案例。\n再解释背后的原理。\n最后回到问题。',thumbnail:<PathArtwork index={2}/>,compactTitle:'方案 B',compactDescription:'从案例到原理'}}/>;break;

@@ -4,9 +4,9 @@ import {draftMaterials} from './draftReview';
 
 describe('curated catalog', () => {
   it('registers the standalone materials under their matching categories', () => {
-    expect(catalog).toHaveLength(31);
+    expect(catalog).toHaveLength(32);
     expect(new Set(catalog.map(item=>item.id)).size).toBe(catalog.length);
-    expect(catalog.filter(item=>item.category==='layouts').map(item=>item.component).sort()).toEqual(['PerspectivePanel','FanCardDeck','ContentCollapse','CardSpotlight','DocumentWindow','CardEntrance','DropCard','FocusLayer'].sort());
+    expect(catalog.filter(item=>item.category==='layouts').map(item=>item.component).sort()).toEqual(['PerspectivePanel','FanCardDeck','ContentCollapse','CardSpotlight','DocumentWindow','CardEntrance','DropCard','FocusLayer','DiagonalWipe'].sort());
     expect(catalog.some(item=>['ScriptDocumentGuide','ProgressRace','DocumentFocusGallery','SectionCollapse','SceneThumbnail','PreparationCards'].includes(item.component))).toBe(false);
     expect(catalog.find(item=>item.component==='ExplodedLayers')?.category).toBe('storytelling');
     expect(catalog.find(item=>item.component==='ChapterHeading')?.category).toBe('text-effects');

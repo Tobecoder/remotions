@@ -20,6 +20,7 @@ const scenes: Record<string, string> = {
   '18-Effect-Brief': 'EffectBriefScene',
   '19-Skill-Showcase': 'SkillShowcaseScene',
   '20-Director-Samples': 'DirectorSamplesScene',
+  '21-Template-Showcase': 'TemplateShowcaseScene',
 };
 
 export const referenceMotionExamples = clips.map(({id, segment, startFrame, endFrame, posterFrame, ...metadata}) => ({
