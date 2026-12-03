@@ -1,4 +1,4 @@
-# 原片开头到 9:42.200 · Remotion 分段预览
+# 原片开头到 10:04.967 · Remotion 分段预览
 
 [打开 Studio](http://localhost:3004/01-Opening-Principle)。每段从自己的第 0 秒开始。每段至少 20 秒，超过 20 秒后在完整的讲解或章节节点结束；相邻短镜头合并，保留原有画面和节奏，不用停帧或重复画面凑时长。
 
@@ -25,14 +25,17 @@
 | [19 风格拼板、样片翻面与艺术画廊](http://127.0.0.1:3004/19-Skill-Showcase) | 8:28.867–8:54.367 | 25.5 秒 | 解说语法展示结束，vox-director 字幕出现前 |
 | [20 Vox 制作流程与手绘、火柴人样片](http://127.0.0.1:3004/20-Director-Samples) | 8:54.367–9:16.400 | 22.033 秒 | 火柴人多风格展示结束，真人模板介绍前 |
 | [21 真人模板、镜头卡与 MG 斜切](http://127.0.0.1:3004/21-Template-Showcase) | 9:16.400–9:42.200 | 25.8 秒 | MG 拼贴样片结束，anatomy 出场前 |
+| [22 蓝图结构图、工具链与 Agent 捡装备](http://127.0.0.1:3004/22-Skill-Collection) | 9:42.200–10:04.967 | 22.767 秒 | 五张装备卡入槽，进入使用反馈前 |
 
 单段可用以下命令导出。
 
 ```powershell
-node examples/reference-opening/render.mjs --segment 21-Template-Showcase
+node examples/reference-opening/render.mjs --segment 22-Skill-Collection
 ```
 
-用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Template-Showcase`。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Skill-Collection`。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+
+第 22 段见[蓝图结构图、工具链与 Agent 捡装备](SKILL-COLLECTION-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/skill-collection-review/)可跳到时间轴划线、双结构图、卡片雨、工具链连线和装备入槽。
 
 第 21 段见[真人模板、镜头卡与 MG 斜切](TEMPLATE-SHOWCASE-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/template-showcase-review/)可跳到横窗转竖窗、镜头卡飞入、红字计数和 MG 斜切。
 

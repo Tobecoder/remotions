@@ -1072,5 +1072,44 @@
     "useCases": ["同一视窗轮播风格", "用斜向擦入切换画面"],
     "replaceable": ["每个风格的窗口内容和角标", "转场时长和斜边角度"],
     "preserve": ["切换期间窗口边框保持落位", "新画面沿斜边接替旧画面"]
+  },
+  {
+    "id": "anatomy-blueprint-structure",
+    "segment": "22-Skill-Collection",
+    "startFrame": 17466,
+    "endFrame": 17705,
+    "posterFrame": 201,
+    "materialIds": ["card-entrance"],
+    "name": "蓝图底划掉时间轴与结构图入场",
+    "description": "蓝图网格上用红线划掉时间轴，机械表和设备结构图先后进入，右窗随鼠标操作轻摆。",
+    "useCases": ["说明工具适用场景", "双窗展示技术结构图"],
+    "replaceable": ["蓝图颜色与窗内结构图", "工具名、字幕和入场时机"],
+    "preserve": ["先划掉时间轴，再显示结构图", "左窗先入，鼠标移向右窗后再显示右窗"]
+  },
+  {
+    "id": "skill-rain-toolchain-links",
+    "segment": "22-Skill-Collection",
+    "startFrame": 17705,
+    "endFrame": 18016,
+    "posterFrame": 271,
+    "materialIds": ["card-entrance"],
+    "name": "Skill 卡片雨接工具链连线",
+    "description": "样片和名称标签先后落下，Agent 跳到右侧。四张框架卡错峰出现，随后红线接到底层依赖。",
+    "useCases": ["汇总多种工具", "从样片过渡到技术栈说明"],
+    "replaceable": ["下落配图、标签及框架名称", "底层依赖、代码行和字幕"],
+    "preserve": ["先落样片，再落技能名", "卡片出现后再显示下方依赖与连线"]
+  },
+  {
+    "id": "agent-gear-collection",
+    "segment": "22-Skill-Collection",
+    "startFrame": 18016,
+    "endFrame": 18149,
+    "posterFrame": 108,
+    "materialIds": ["content-collapse"],
+    "name": "Agent 连跳捡装备与上方入槽",
+    "description": "Agent 先跳回左侧，再从左到右捡起五张装备卡。每张缩入对应的上方槽位，同时浮出 +1。",
+    "useCases": ["分步收集素材", "按顺序确认或归档物件"],
+    "replaceable": ["装备卡缩略图", "角色素材、槽位及收集时间"],
+    "preserve": ["角色落地后再完成当前拾取", "每张卡各入对应槽位，保留最后一个空槽"]
   }
 ]

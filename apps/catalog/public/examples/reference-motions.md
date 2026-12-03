@@ -1,6 +1,6 @@
-# 参考片第 1–21 段完整动效范例
+# 参考片第 1–22 段完整动效范例
 
-在素材库顶部或素材列表右侧点击「完整范例」，可以按原片段号筛选，也可以按镜头名字和用途搜索。下表列出直接复用原片时间线的 47 个短镜头，其余范例有各自的使用说明。每个预览从当前镜头的第 0 秒开始。
+在素材库顶部或素材列表右侧点击「完整范例」，可以按原片段号筛选，也可以按镜头名字和用途搜索。下表列出直接复用原片时间线的 50 个短镜头，其余范例有各自的使用说明。每个预览从当前镜头的第 0 秒开始。
 
 | 完整范例 | 可替换内容 | 需要沿用的动作 |
 | --- | --- | --- |
@@ -51,10 +51,13 @@
 | 第 21 段 · 真人模板横窗转竖版双窗 | 在 `TemplateShowcase.tsx` 的 `MotionTemplates` 替换横窗与两扇竖窗的内容。 | 横窗先倾转收窄，第一扇竖窗现身后向左让出第二扇窗。 |
 | 第 21 段 · 镜头卡从牌堆展开与计数 | 在 `ShotcraftGallery` 替换十张卡、牌堆封面与计数配置。 | 牌堆先移右，十卡沿两排错峰铺开。计数推进时牌堆同时变厚。 |
 | 第 21 段 · MG 风格样片连续斜切 | 在 `MgStylesGallery` 替换样片、角标和各次切换的起止帧。可单用 `DiagonalWipe` 替换前后内容、方向及斜度。 | 窗框保持落位，前后画面沿斜边交接。 |
+| 第 22 段 · 蓝图底划掉时间轴与结构图入场 | 在 `SkillCollection.tsx` 的 `AnatomyBlueprint` 调整网格颜色、结构图素材和窗口时间。 | 红线先划过时间轴。左图先入，右图随光标接入。 |
+| 第 22 段 · Skill 卡片雨接工具链连线 | 在 `SkillToolchain` 所用的列表替换下落样片、名称、框架卡与依赖标签。 | 样片先落、名称后落。框架卡出现后才画到依赖的红线。 |
+| 第 22 段 · Agent 连跳捡装备与上方入槽 | 在 `GearCollection` 替换缩略图、Agent 轨迹及拾取时间。 | 保留落地、装备离地、进槽和 +1 提示的先后顺序。 |
 
 ## 使用与导出
 
-`clips.json` 记录每个镜头的 `clipId` 和原片帧区间。默认复用原镜头的内容与动作。第 15–21 段支持用 `captionOverrides` 替换字幕，键为原镜头字幕起始帧。前 14 段收录的镜头可按表中的入口调整原场景内容，也可从素材卡查看关联的通用动作参数。
+`clips.json` 记录每个镜头的 `clipId` 和原片帧区间。默认复用原镜头的内容与动作。第 15–22 段支持用 `captionOverrides` 替换字幕，键为原镜头字幕起始帧。前 14 段收录的镜头可按表中的入口调整原场景内容，也可从素材卡查看关联的通用动作参数。
 
 ```tsx
 import {ReferenceMotionExample} from './examples/component-examples/reference-motions/Example';
@@ -66,7 +69,7 @@ import {ReferenceMotionExample} from './examples/component-examples/reference-mo
 />
 ```
 
-[独立 Remotion 入口](./index.tsx)从案例时间线直接渲染。用以下命令在 Studio 打开这 47 个范例。
+[独立 Remotion 入口](./index.tsx)从案例时间线直接渲染。用以下命令在 Studio 打开这 50 个范例。
 
 ```powershell
 npx remotion studio examples/component-examples/reference-motions/index.tsx --public-dir=examples/reference-opening/public
