@@ -139,12 +139,14 @@ const ToolchainCards = ({frame}: {frame: number}) => {
   </div>;
 };
 
-const AgentOnFloor = ({frame, x, y, height = 88, facing = 1}: {frame: number; x: number; y: number; height?: number; facing?: number}) => {
+export const AgentOnFloor = ({frame, x, y, height = 88, facing = 1, squash = 0, shadowOpacity = .28}: {
+  frame: number; x: number; y: number; height?: number; facing?: number; squash?: number; shadowOpacity?: number;
+}) => {
   const lift = Math.max(0, 352 - y);
   return <>
     <div aria-hidden="true" style={{position: 'absolute', left: x - 29, top: 350, width: 58, height: 6, borderRadius: '50%',
-      background: '#242739', opacity: mix(.28, .11, clamp(lift / 38)), filter: `blur(${2.8 + lift * .065}px)`}}/>
-    <MaterialAgent time={frame / 30} x={x} y={y} height={height} facing={facing} shadow={false}/>
+      background: '#242739', opacity: mix(shadowOpacity, .11, clamp(lift / 38)), filter: `blur(${2.8 + lift * .065}px)`}}/>
+    <MaterialAgent time={frame / 30} x={x} y={y} height={height} facing={facing} shadow={false} squash={squash}/>
   </>;
 };
 
@@ -174,24 +176,19 @@ const gearFlights = [
   {cue: 18106, end: 18112, samples: [[18101, 569, 269, .94], [18102, 554, 226, .89], [18103, 533, 167, .81], [18104, 502, 106, .7], [18105, 472, 73, .59], [18107, 436, 62, .46]]},
   {cue: 18125, end: 18130, samples: [[18118, 687, 264, .95], [18119, 665, 221, .89], [18120, 632, 163, .81], [18121, 586, 102, .7], [18122, 541, 70, .6], [18123, 508, 62, .51], [18125, 473, 61, .43]]},
 ] as const;
-const slotLeft = (index: number) => 274.6 + index * 42.8;
+export const gearSlotLeft = (index: number) => 274.6 + index * 42.8;
 type GearPose = readonly [frame: number, x: number, y: number, scale: number];
 const gearPose = ([, x, y, scale]: GearPose) => ({x: x - 42.5 * scale, y: y - 28 * scale, scale});
 
-export const GearCollection = ({frame}: {frame: number}) => {
-  const positions = actorPoses.map(([at]) => at);
-  const x = interpolate(frame, positions, actorPoses.map(([, center]) => center), clampEnds);
-  const y = interpolate(frame, positions, actorPoses.map(([, , bottom]) => bottom), clampEnds);
-  return <div data-gear-collection style={absolute}>
-    <div style={{position: 'absolute', left: 48, right: 48, top: 370, height: 1, background: '#7d827c99',
-      opacity: during(frame, 18020, 18027)}}/>
-    {Array.from({length: 6}, (_, index) => <div data-gear-slot={index} key={index} style={{position: 'absolute', left: slotLeft(index),
+export const GearInventory = ({frame, selectedSlot}: {frame: number; selectedSlot?: number}) => <>
+    {Array.from({length: 6}, (_, index) => <div data-gear-slot={index} key={index} style={{position: 'absolute', left: gearSlotLeft(index),
       top: 45, width: 36, height: 35, boxSizing: 'border-box', opacity: during(frame, 18016, 18024),
       background: '#d9ddd6ac', border: '1px solid #a3a6a0', borderRadius: 5}}/>)}
     {gearFlights.map(({end, samples}, index) => {
+      if (index === selectedSlot) return null;
       const motion: readonly GearPose[] = [
         [samples[0][0] - 1, 206.5 + index * 125.7, 318 - [0, 3, 4, 3, 0][index], 1],
-        ...samples, [end, slotLeft(index) + 18, 62.5, .385],
+        ...samples, [end, gearSlotLeft(index) + 18, 62.5, .385],
       ];
       const next = motion.findIndex(([at]) => frame < at);
       const target = next < 0 ? motion.length - 1 : next;
@@ -206,6 +203,16 @@ export const GearCollection = ({frame}: {frame: number}) => {
         </div>
       </ContentCollapse>;
     })}
+  </>;
+
+export const GearCollection = ({frame}: {frame: number}) => {
+  const positions = actorPoses.map(([at]) => at);
+  const x = interpolate(frame, positions, actorPoses.map(([, center]) => center), clampEnds);
+  const y = interpolate(frame, positions, actorPoses.map(([, , bottom]) => bottom), clampEnds);
+  return <div data-gear-collection style={absolute}>
+    <div style={{position: 'absolute', left: 48, right: 48, top: 370, height: 1, background: '#7d827c99',
+      opacity: during(frame, 18020, 18027)}}/>
+    <GearInventory frame={frame}/>
     <AgentOnFloor frame={frame} x={x} y={y} facing={frame < 18031 || frame >= 18146 ? -1 : 1}/>
     {gearFlights.map(({cue}, index) => <div key={cue} style={{position: 'absolute', left: x - 48,
       top: y - 83 - 21 * during(frame, cue - 1, cue + 7), opacity: during(frame, cue - 1, cue + 2) * (1 - during(frame, cue + 4, cue + 9)),

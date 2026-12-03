@@ -1111,5 +1111,44 @@
     "useCases": ["分步收集素材", "按顺序确认或归档物件"],
     "replaceable": ["装备卡缩略图", "角色素材、槽位及收集时间"],
     "preserve": ["角色落地后再完成当前拾取", "每张卡各入对应槽位，保留最后一个空槽"]
+  },
+  {
+    "id": "equipment-pick-and-compare",
+    "segment": "23-Skill-Adjustment",
+    "startFrame": 18149,
+    "endFrame": 18339,
+    "posterFrame": 94,
+    "materialIds": ["content-collapse", "card-entrance"],
+    "name": "装备出槽与模板效果对比",
+    "description": "Agent 跳回中央，第二格样片离槽放大。清晰模板与模糊结果左右并排打勾、打叉，接着四张相同结果错峰铺开。",
+    "useCases": ["从清单打开一个样片", "呈现模板、实际结果和重复输出"],
+    "replaceable": ["槽位封面、对比图和评价标记", "四张结果素材与字幕"],
+    "preserve": ["先离槽放大，再对比，再显示重复输出", "重复卡和等号在同一行，卡片错峰入场"]
+  },
+  {
+    "id": "skill-cost-and-folder-breakdown",
+    "segment": "23-Skill-Adjustment",
+    "startFrame": 18339,
+    "endFrame": 18615,
+    "posterFrame": 71,
+    "materialIds": ["content-collapse", "highlight-box"],
+    "name": "样片放大、Token 计数与扳手拆解",
+    "description": "样片放大并亮红边，右侧出现环形计数。Agent 压低，随后跳开，扳手拨动样片，五个目录标签由中心散开并连线。",
+    "useCases": ["说明工具的运行成本", "展示项目结构和可替换资源"],
+    "replaceable": ["样片、计数值和单位", "项目目录、角色与字幕"],
+    "preserve": ["红边和大样片先出现，数字随后上涨", "样片缩回再拆解，连线跟随目录揭示"]
+  },
+  {
+    "id": "motion-and-sound-library-filing",
+    "segment": "23-Skill-Adjustment",
+    "startFrame": 18615,
+    "endFrame": 18920,
+    "posterFrame": 275,
+    "materialIds": ["card-entrance"],
+    "name": "动效样片与音效波形分栏入库",
+    "description": "Agent 跳到两个资料框之间。三个动效样片在左栏各自播放，三条带波形的音效条随后依次填入右栏。",
+    "useCases": ["展示可复用的动效与音效素材", "分类介绍两个素材库"],
+    "replaceable": ["左右栏名称与三段预览视频", "波形、音频文件名与字幕"],
+    "preserve": ["资料框先落位，再先后填充左栏和右栏", "左侧每格独立播放，右侧每行保留波形与文件名"]
   }
 ]

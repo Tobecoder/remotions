@@ -6,7 +6,7 @@ Remotion 动画素材库，当前收录 **32 个可复用组件**。包括透视
 
 组件设计、素材入库、公开导出和案例编排遵循 [组件边界约定](docs/COMPONENT-BOUNDARIES.md)。
 
-素材库顶部的「完整范例」可以按段号筛选、搜索和播放 69 个范例，覆盖参考片第 1–22 段。每张动作卡片都可以打开关联范例、替换说明和代码用法。见[完整范例说明](examples/component-examples/README.md)。
+素材库顶部的「完整范例」可以按段号筛选、搜索和播放 72 个范例，覆盖参考片第 1–23 段。每张动作卡片都可以打开关联范例、替换说明和代码用法。见[完整范例说明](examples/component-examples/README.md)。
 
 ## 本地运行
 
@@ -21,7 +21,7 @@ npm run dev
 
 此前的 24 项清单尚未完成逐项动作核实，不能作为已确认的复刻清单。见[核实更正记录](docs/reference-effects/README.md)。
 
-最新连续时间线到 10:04.967，覆盖蓝图结构图、工具链和 Agent 捡装备。场景与素材库共用组件实现，原片观察及分段预览见[参考片开头复原](examples/reference-opening/README.md)。
+最新连续时间线到 10:30.667，覆盖装备效果对比、Skill 拆解和动效与音效分栏入库。场景与素材库共用组件实现，原片观察及分段预览见[参考片开头复原](examples/reference-opening/README.md)。
 
 ## 检查
 

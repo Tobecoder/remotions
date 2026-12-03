@@ -10,7 +10,7 @@ const local=(path:string)=>fileURLToPath(new URL(path,repository));
 
 describe('complete example registry',()=>{
   it('links a real material to its original composition, copy settings and usage guide',()=>{
-    expect(materialExamples).toHaveLength(69);
+    expect(materialExamples).toHaveLength(72);
     expect(new Set(materialExamples.map(example=>example.id)).size).toBe(materialExamples.length);
     for(const example of materialExamples){
       expect(example.materialIds.length).toBeGreaterThan(0);
@@ -27,7 +27,7 @@ describe('complete example registry',()=>{
       expect(getExampleUsage(example)).toContain(example.source.exportName);
     }
   });
-  it('covers all twenty-two original segments, with forty-six examples from the first fourteen',()=>{
+  it('covers all twenty-three original segments, with forty-six examples from the first fourteen',()=>{
     const openingSegments=new Set(segments.slice(0,14).map(segment=>segment.id));
     expect(exampleSegments).toEqual(segments.map(segment=>segment.id));
     expect(materialExamples.filter(example=>openingSegments.has(example.segment))).toHaveLength(46);
@@ -35,7 +35,7 @@ describe('complete example registry',()=>{
   it('shares one document explanation across its three standalone actions',()=>{
     expect(getMaterialExamples('collapsing-title').map(example=>example.id)).toEqual(['script-document-guide']);
     expect(getMaterialExamples('document-window').map(example=>example.id)).toEqual(['script-document-guide','script-material-matching','planning-document-whale-reaction']);
-    expect(getMaterialExamples('highlight-box').map(example=>example.id)).toEqual(['script-document-guide','srt-sync','script-material-matching','skipped-prompt-comparison','subtitle-width-correction','material-window-unlock','skill-wall-to-recommendations','huashu-art-styles-and-focus','vox-six-step-progression','animated-grid']);
+    expect(getMaterialExamples('highlight-box').map(example=>example.id)).toEqual(['script-document-guide','srt-sync','script-material-matching','skipped-prompt-comparison','subtitle-width-correction','material-window-unlock','skill-wall-to-recommendations','huashu-art-styles-and-focus','vox-six-step-progression','skill-cost-and-folder-breakdown','animated-grid']);
     expect(getMaterialExamples('progress-row').map(example=>example.id)).toEqual(['progress-row-comparison']);
     expect(getMaterialExamples('card-spotlight').map(example=>example.id)).toEqual(['card-spotlight-return']);
     expect(getMaterialExamples('content-collapse').map(example=>example.id)).toEqual([
@@ -48,6 +48,7 @@ describe('complete example registry',()=>{
       'vox-six-step-progression','handdraw-stickman-style-handoff',
       'motiontemplates-wide-to-portrait','shotcraft-deck-and-count',
       'agent-gear-collection',
+      'equipment-pick-and-compare','skill-cost-and-folder-breakdown',
     ]);
     expect(getMaterialExamples('branching-paths').map(example=>example.id)).toEqual(['section-collapse']);
     expect(getMaterialExamples('chapter-heading').map(example=>example.id)).toEqual(['scene-thumbnail','opening-layer-explosion']);
@@ -63,6 +64,7 @@ describe('complete example registry',()=>{
       'lemo-style-board-to-recipe',
       'vox-six-step-progression','shotcraft-deck-and-count',
       'anatomy-blueprint-structure','skill-rain-toolchain-links',
+      'equipment-pick-and-compare','motion-and-sound-library-filing',
     ]);
     expect(getMaterialExamples('focus-layer').map(example=>example.id)).toEqual(['document-focus-gallery']);
     expect(getMaterialExamples('agent-pipeline').map(example=>example.id)).toEqual(['preparation-cards']);
