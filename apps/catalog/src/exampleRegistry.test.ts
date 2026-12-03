@@ -10,7 +10,7 @@ const local=(path:string)=>fileURLToPath(new URL(path,repository));
 
 describe('complete example registry',()=>{
   it('links a real material to its original composition, copy settings and usage guide',()=>{
-    expect(materialExamples).toHaveLength(72);
+    expect(materialExamples).toHaveLength(76);
     expect(new Set(materialExamples.map(example=>example.id)).size).toBe(materialExamples.length);
     for(const example of materialExamples){
       expect(example.materialIds.length).toBeGreaterThan(0);
@@ -27,7 +27,7 @@ describe('complete example registry',()=>{
       expect(getExampleUsage(example)).toContain(example.source.exportName);
     }
   });
-  it('covers all twenty-three original segments, with forty-six examples from the first fourteen',()=>{
+  it('covers all twenty-four original segments, with forty-six examples from the first fourteen',()=>{
     const openingSegments=new Set(segments.slice(0,14).map(segment=>segment.id));
     expect(exampleSegments).toEqual(segments.map(segment=>segment.id));
     expect(materialExamples.filter(example=>openingSegments.has(example.segment))).toHaveLength(46);
@@ -49,9 +49,10 @@ describe('complete example registry',()=>{
       'motiontemplates-wide-to-portrait','shotcraft-deck-and-count',
       'agent-gear-collection',
       'equipment-pick-and-compare','skill-cost-and-folder-breakdown',
+      'skill-document-to-methods','code-and-waveform-sound-demo','sound-tools-window-and-tags',
     ]);
     expect(getMaterialExamples('branching-paths').map(example=>example.id)).toEqual(['section-collapse']);
-    expect(getMaterialExamples('chapter-heading').map(example=>example.id)).toEqual(['scene-thumbnail','opening-layer-explosion']);
+    expect(getMaterialExamples('chapter-heading').map(example=>example.id)).toEqual(['scene-thumbnail','opening-layer-explosion','sound-chapter-layered-deck']);
     expect(getMaterialExamples('card-entrance').map(example=>example.id)).toEqual([
       'document-focus-gallery','preparation-cards','three-step-flow','tutorial-walkthrough','resource-credits','srt-sync','transcript-routing',
       'script-material-matching','planning-note-card-handoff','skipped-prompt-comparison','planning-card-count','microphone-tag-scatter',
@@ -65,6 +66,7 @@ describe('complete example registry',()=>{
       'vox-six-step-progression','shotcraft-deck-and-count',
       'anatomy-blueprint-structure','skill-rain-toolchain-links',
       'equipment-pick-and-compare','motion-and-sound-library-filing',
+      'skill-document-to-methods','code-and-waveform-sound-demo','sound-tools-window-and-tags',
     ]);
     expect(getMaterialExamples('focus-layer').map(example=>example.id)).toEqual(['document-focus-gallery']);
     expect(getMaterialExamples('agent-pipeline').map(example=>example.id)).toEqual(['preparation-cards']);
@@ -84,7 +86,7 @@ describe('complete example registry',()=>{
     expect(getMaterialExamples('fan-card-deck').map(example=>example.id)).toEqual(['scene-thumbnail']);
     expect(getMaterialExamples('blurred-collage').map(example=>example.id)).toEqual(['opening-layer-explosion']);
     expect(getMaterialExamples('perspective-panel').map(example=>example.id)).toEqual([
-      'opening-layer-explosion','subtitle-timing-adjustment',
+      'opening-layer-explosion','subtitle-timing-adjustment','sound-chapter-layered-deck',
     ]);
     for(const id of ['audio-pulse-badge','chapter-card-row'] as const){
       expect(getMaterialExamples(id).map(example=>example.id)).toEqual(['chapter-audio-overview']);

@@ -1150,5 +1150,57 @@
     "useCases": ["展示可复用的动效与音效素材", "分类介绍两个素材库"],
     "replaceable": ["左右栏名称与三段预览视频", "波形、音频文件名与字幕"],
     "preserve": ["资料框先落位，再先后填充左栏和右栏", "左侧每格独立播放，右侧每行保留波形与文件名"]
+  },
+  {
+    "id": "skill-document-to-methods",
+    "segment": "24-Skill-Lessons",
+    "startFrame": 18920,
+    "endFrame": 19131,
+    "posterFrame": 174,
+    "materialIds": ["card-entrance", "content-collapse"],
+    "name": "文档逐行高亮与方法抽取",
+    "description": "Agent 跳到左侧拿起平板，主文档分两批扫亮正文。金色条带从原文离开，先后飞入右侧的方法卡。",
+    "useCases": ["抽取原文经验并归档", "表现从资料阅读到整理方法"],
+    "replaceable": ["文档名、章节名与行宽", "方法卡标题、抽取条及字幕"],
+    "preserve": ["先标出问题，再标出经验", "摘录从原文飞向右侧卡，落位后再显示卡内条目"]
+  },
+  {
+    "id": "sound-chapter-layered-deck",
+    "segment": "24-Skill-Lessons",
+    "startFrame": 19131,
+    "endFrame": 19173,
+    "posterFrame": 25,
+    "materialIds": ["chapter-heading", "perspective-panel"],
+    "name": "音效章节与透视卡叠层",
+    "description": "左侧章节号、标题和说明出现，右侧多层透视卡叠开，最上面的音频色块卡向左上错出。",
+    "useCases": ["短章间过场", "使用透视叠层介绍制作环节"],
+    "replaceable": ["章节号、标题和说明", "各层卡内内容和音频色块"],
+    "preserve": ["章节标题在左，投影卡组在右", "主卡沿斜向错开，底层保留低透明度"]
+  },
+  {
+    "id": "code-and-waveform-sound-demo",
+    "segment": "24-Skill-Lessons",
+    "startFrame": 19173,
+    "endFrame": 19442,
+    "posterFrame": 221,
+    "materialIds": ["card-entrance", "content-collapse"],
+    "name": "代码与波形接入样片窗",
+    "description": "右侧样片先播，左边代码行和衰减波形逐步写出，样片下方弹出红色点评。第一步的内容整体缩入上方的「代码合成」。",
+    "useCases": ["演示代码合成与产出", "对照实现片段和样片效果"],
+    "replaceable": ["录屏、三行代码和波形", "进度槽文案、标题与点评"],
+    "preserve": ["先播样片，再显示代码、波形和点评", "退场时整组向上收进第一格，标题卡在落位时点亮"]
+  },
+  {
+    "id": "sound-tools-window-and-tags",
+    "segment": "24-Skill-Lessons",
+    "startFrame": 19433,
+    "endFrame": 19526,
+    "posterFrame": 69,
+    "materialIds": ["card-entrance", "content-collapse"],
+    "name": "音效工具录屏与标签入场",
+    "description": "工具窗从左侧近景进入并播放音效选择录屏，右侧三枚标签错峰出现。工具窗和标签一起缩入上方的「开源工具 · Skill」。",
+    "useCases": ["并列展示工具录屏和分类标签", "从一个步骤过渡到下一步"],
+    "replaceable": ["窗内录屏、三个标签和进度槽", "标题、副标题与字幕"],
+    "preserve": ["先出现录屏，标签从上往下补齐", "窗口和标签一起收进第二格，标题卡在落位时点亮"]
   }
 ]

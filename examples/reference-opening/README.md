@@ -1,4 +1,4 @@
-# 原片开头到 10:30.667 · Remotion 分段预览
+# 原片开头到 10:50.867 · Remotion 分段预览
 
 [打开 Studio](http://localhost:3004/01-Opening-Principle)。每段从自己的第 0 秒开始。每段至少 20 秒，超过 20 秒后在完整的讲解或章节节点结束；相邻短镜头合并，保留原有画面和节奏，不用停帧或重复画面凑时长。
 
@@ -27,14 +27,17 @@
 | [21 真人模板、镜头卡与 MG 斜切](http://127.0.0.1:3004/21-Template-Showcase) | 9:16.400–9:42.200 | 25.8 秒 | MG 拼贴样片结束，anatomy 出场前 |
 | [22 蓝图结构图、工具链与 Agent 捡装备](http://127.0.0.1:3004/22-Skill-Collection) | 9:42.200–10:04.967 | 22.767 秒 | 五张装备卡入槽，进入使用反馈前 |
 | [23 装备效果对比、Skill 拆解与入库](http://127.0.0.1:3004/23-Skill-Adjustment) | 10:04.967–10:30.667 | 25.7 秒 | 两侧资料库入库完成，拆解文档出现前 |
+| [24 Skill 文档摘录与音效方案](http://127.0.0.1:3004/24-Skill-Lessons) | 10:30.667–10:50.867 | 20.2 秒 | 音效工具收进第二格，第三步画面出现前 |
 
 单段可用以下命令导出。
 
 ```powershell
-node examples/reference-opening/render.mjs --segment 23-Skill-Adjustment
+node examples/reference-opening/render.mjs --segment 24-Skill-Lessons
 ```
 
-用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Skill-Adjustment`。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+用 `--segments` 批量导出以上分段，输出到 `.verification/reference-opening/segments/`。默认逐段对照首帧、中间帧、末帧与累计时间线对应帧。加 `--stills` 只核对图片，加 `--video-only` 只导出视频。最新累计时间线是 `Reference-Skill-Lessons`。`--material-collection --video-only` 导出 203 秒版本。各段验证情况见验证记录。
+
+第 24 段见[Skill 文档摘录与音效方案](SKILL-LESSONS-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/skill-lessons-review/)可跳到文档逐行高亮、飞入方法卡、音效章节叠层、代码波形和工具录屏。
 
 第 23 段见[装备效果对比、Skill 拆解与入库](SKILL-ADJUSTMENT-SHOTPLAN.md)。[逐帧对照](http://127.0.0.1:3006/skill-adjustment-review/)可跳到样片离槽、对比和等号、Token 计数、扳手拆解和两侧资料入库。
 

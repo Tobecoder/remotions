@@ -95,7 +95,7 @@ describe('full examples associated with a standalone material',()=>{
     const {container,rerender}=render(<MaterialExamples materialId="content-collapse"/>);
     for(const materialId of ['content-collapse','chapter-heading'] as const){
       rerender(<MaterialExamples materialId={materialId}/>);
-      expect(container.querySelectorAll('[data-material-example]')).toHaveLength(materialId==='content-collapse'?3:2);
+      expect(container.querySelectorAll('[data-material-example]')).toHaveLength(3);
       const toggle=screen.getByRole('button',{name:'查看完整范例 · 章节缩略卡'});
       fireEvent.click(toggle);
       const panel=screen.getByRole('region',{name:'章节缩略卡完整范例'});
@@ -163,7 +163,7 @@ describe('full examples associated with a standalone material',()=>{
 it('searches the complete gallery and starts only the selected preview',()=>{
   const {container}=render(<CompleteExampleGallery/>);
   const search=screen.getByRole('searchbox',{name:'搜索完整范例'});
-  expect(container.querySelectorAll('[data-material-example]')).toHaveLength(72);
+  expect(container.querySelectorAll('[data-material-example]')).toHaveLength(76);
   expect(container.querySelector('video')).toBeNull();
   fireEvent.change(search,{target:{value:'绕窗'}});
   expect(container.querySelectorAll('[data-material-example]')).toHaveLength(1);

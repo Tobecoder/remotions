@@ -21,6 +21,7 @@ import {DirectorSamplesFilm} from '../../reference-opening/DirectorSamplesScene'
 import {TemplateShowcaseFilm} from '../../reference-opening/TemplateShowcaseScene';
 import {SkillCollectionFilm} from '../../reference-opening/SkillCollectionScene';
 import {SkillAdjustmentFilm} from '../../reference-opening/SkillAdjustmentScene';
+import {SkillLessonsFilm} from '../../reference-opening/SkillLessonsScene';
 import clips from './clips.json';
 
 export type ReferenceMotionExampleProps = {
@@ -54,6 +55,7 @@ const films: Record<string, ComponentType<Omit<ReferenceMotionExampleProps, 'cli
   '21-Template-Showcase': TemplateShowcaseFilm,
   '22-Skill-Collection': SkillCollectionFilm,
   '23-Skill-Adjustment': SkillAdjustmentFilm,
+  '24-Skill-Lessons': SkillLessonsFilm,
 };
 
 export const ReferenceMotionExample = ({clipId, ...options}: ReferenceMotionExampleProps) => {
