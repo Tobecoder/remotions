@@ -1,6 +1,6 @@
 export type CategoryId = 'audio' | 'captions' | 'charts' | 'backgrounds' | 'effects' | 'layouts' | 'overlays' | 'storytelling' | 'text-effects';
 export type CatalogCategory = {id: CategoryId; name: string};
-export type MaterialId = 'perspective-panel' | 'exploded-layers' | 'fan-card-deck' | 'chapter-heading' | 'blurred-collage' | 'audio-pulse-badge' | 'chapter-card-row' | 'branching-paths' | 'content-collapse' | 'target-reticle' | 'constraint-switches' | 'card-entrance' | 'drop-card' | 'impact-recoil' | 'stamp-impact' | 'focus-layer' | 'tethered-motion' | 'rising-curve' | 'constraint-release' | 'agent-pipeline' | 'typewriter-comparison' | 'text-flip' | 'card-spotlight' | 'progress-row' | 'filmstrip-progress' | 'usage-meter' | 'token-bowl' | 'file-into-container' | 'document-window' | 'highlight-box' | 'collapsing-title' | 'diagonal-wipe';
+export type MaterialId = 'perspective-panel' | 'exploded-layers' | 'fan-card-deck' | 'chapter-heading' | 'blurred-collage' | 'audio-pulse-badge' | 'chapter-card-row' | 'branching-paths' | 'content-collapse' | 'target-reticle' | 'constraint-switches' | 'card-entrance' | 'drop-card' | 'impact-recoil' | 'stamp-impact' | 'focus-layer' | 'tethered-motion' | 'rising-curve' | 'constraint-release' | 'agent-pipeline' | 'typewriter-comparison' | 'text-flip' | 'card-spotlight' | 'progress-row' | 'filmstrip-progress' | 'usage-meter' | 'token-bowl' | 'file-into-container' | 'document-window' | 'highlight-box' | 'collapsing-title' | 'diagonal-wipe' | 'card-flip';
 export type CatalogItem = {id: MaterialId; category: CategoryId; name: string; component: string; description: string; usage: string; durationInFrames: number; posterFrame: number; code: string};
 
 export const categories: CatalogCategory[] = [
@@ -16,6 +16,11 @@ export const categories: CatalogCategory[] = [
 ];
 
 export const catalog: CatalogItem[] = [
+  {id:'card-flip',category:'layouts',name:'双面卡翻转',component:'CardFlip',description:'整张卡沿竖轴翻面，过中线时切换背面内容。支持独立设置两面、翻转方向、透视和进度',usage:'结论揭晓 · 样片翻成说明',durationInFrames:105,posterFrame:73,code:`import {CardFlip} from '@remotions/animations';
+
+<CardFlip progress={progress} direction="left" perspective={710}
+  style={{width:276,height:168}}
+  front={<FrontCard/>} back={<BackCard/>} />`},
   {id:'diagonal-wipe',category:'layouts',name:'斜切换场',component:'DiagonalWipe',description:'新画面沿一条斜边接替旧画面。两个画面、切换进度、方向和斜度可独立设置',usage:'风格轮播 · 同窗换场',durationInFrames:105,posterFrame:47,code:`import {DiagonalWipe} from '@remotions/animations';
 
 <DiagonalWipe progress={progress} slant={30} direction="left-to-right"

@@ -10,6 +10,7 @@ import {Sample} from './SkillShowcase';
 export const soundChapterStart = 19131;
 export const soundDemoStart = 19173;
 export const soundToolsStart = 19433;
+export const soundAgentDockFrame = 19763;
 
 const absolute = {position: 'absolute', inset: 0} as const;
 const mono = 'Consolas, monospace';
@@ -119,15 +120,15 @@ const SoundChapter = ({frame}: {frame: number}) => {
 const tabs = [
   {x: 48, width: 168, name: '代码合成', landAt: 19440},
   {x: 224, width: 176, name: '开源工具 · Skill', landAt: 19524},
-  {x: 408, width: 192, name: '给 Agent 装上耳朵', landAt: 0},
+  {x: 408, width: 192, name: '给 Agent 装上耳朵', landAt: soundAgentDockFrame},
 ] as const;
 const stepTop = 42;
 const stepHeight = 39;
 
-const SoundSteps = ({frame}: {frame: number}) => <div data-sound-steps style={{...absolute, zIndex: 1,
-  opacity: during(frame, soundDemoStart, 19179), pointerEvents: 'none'}}>
+export const SoundSteps = ({frame, opacity = 1}: {frame: number; opacity?: number}) => <div data-sound-steps style={{...absolute, zIndex: 1,
+  opacity: during(frame, soundDemoStart, 19179) * opacity, pointerEvents: 'none'}}>
   {tabs.map(({x, width, name, landAt}, index) => {
-    const complete = landAt === 0 ? 0 : during(frame, landAt - 2, landAt);
+    const complete = during(frame, landAt - 2, landAt);
     const active = index === (frame < 19432 ? 0 : frame < tabs[1].landAt ? 1 : 2);
     const tint = active || complete > 0 ? red : '#929597';
     return <div key={name} data-sound-step={index + 1} style={{position: 'absolute', left: x, top: stepTop, width, height: stepHeight, borderRadius: 10,
@@ -150,12 +151,13 @@ const wave = Array.from({length: 148}, (_, index) => {
 
 const recordingAsset = (name: string) => staticFile(`skill-lessons/${name}`);
 
-const returnToStep = (
+export const returnToSoundStep = (
   frame: number,
   start: number,
-  tab: typeof tabs[0] | typeof tabs[1],
+  step: 1 | 2 | 3,
   {x, y, width, height}: {x: number; y: number; width: number; height: number},
 ) => {
+  const tab = tabs[step - 1];
   const arriveAt = tab.landAt - 1;
   const progress = clamp((frame - start) / (arriveAt - start)) ** 2.1;
   const scale = Math.min((tab.width - 18) / width, (stepHeight - 8) / height);
@@ -171,7 +173,7 @@ const returnToStep = (
 };
 
 const SynthDemo = ({frame}: {frame: number}) => {
-  const returning = returnToStep(frame, 19428, tabs[0], {x: 48, y: 107, width: 704, height: 269});
+  const returning = returnToSoundStep(frame, 19428, 1, {x: 48, y: 107, width: 704, height: 269});
   return <ContentCollapse data-synth-demo from={pose} {...returning}>
     <div style={{position: 'absolute', left: 48, top: 107, color: ink, opacity: during(frame, 19173, 19181)}}>
       <div style={{font: `700 10px ${mono}`, letterSpacing: 1.5, color: teal}}>05 · 音效</div>
@@ -207,7 +209,7 @@ const SynthDemo = ({frame}: {frame: number}) => {
 const toolTags = ['开源音效工具', '音效 Skill', 'AI 生成音效'];
 
 const SoundTools = ({frame}: {frame: number}) => {
-  const returning = returnToStep(frame, 19513, tabs[1], {x: 47, y: 116, width: 633, height: 328});
+  const returning = returnToSoundStep(frame, 19513, 2, {x: 47, y: 116, width: 633, height: 328});
   return <ContentCollapse data-sound-tools from={pose} {...returning}
     opacity={during(frame, soundToolsStart, 19441) * returning.opacity}>
     <div style={{position: 'absolute', left: 47, top: 116, color: ink}}>

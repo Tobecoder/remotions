@@ -988,7 +988,7 @@
     "startFrame": 15266,
     "endFrame": 15624,
     "posterFrame": 209,
-    "materialIds": ["card-entrance", "content-collapse"],
+    "materialIds": ["card-entrance", "content-collapse", "card-flip"],
     "name": "66 张风格拼板与制作说明翻面",
     "description": "缩略图从叠放摊成 66 格。纪实、手绘和立体书预览接力出现，最后一张样片沿竖轴翻面，露出 STYLE.md。",
     "useCases": ["用动图拼板展示风格集合", "从样片过渡到制作说明"],
@@ -1202,5 +1202,44 @@
     "useCases": ["并列展示工具录屏和分类标签", "从一个步骤过渡到下一步"],
     "replaceable": ["窗内录屏、三个标签和进度槽", "标题、副标题与字幕"],
     "preserve": ["先出现录屏，标签从上往下补齐", "窗口和标签一起收进第二格，标题卡在落位时点亮"]
+  },
+  {
+    "id": "agent-audio-ears-and-evaluation",
+    "segment": "25-Sound-Selection",
+    "startFrame": 19526,
+    "endFrame": 19766,
+    "posterFrame": 214,
+    "materialIds": ["card-entrance", "content-collapse"],
+    "name": "双耳贴合、轮次计数与归位",
+    "description": "CLAP 和 AST 两卡先后出现，从两侧移向 Agent，贴合后亮青边。右侧评测卡累计时间和 Token，整组最后收进第三格。",
+    "useCases": ["展示两个能力模块的接入", "从评测进度过渡到步骤完成"],
+    "replaceable": ["中央角色与两个模块的名称", "评测标题、轮次和进度值"],
+    "preserve": ["先出现模块，两侧贴合后才亮边", "评测结束后整组一起收进对应的标题卡"]
+  },
+  {
+    "id": "evaluation-collapse-and-star-rating",
+    "segment": "25-Sound-Selection",
+    "startFrame": 19753,
+    "endFrame": 19917,
+    "posterFrame": 127,
+    "materialIds": ["content-collapse"],
+    "name": "评测收回与两星结论",
+    "description": "评测内容收进第三格，中央浮出消耗说明和红字结论，随后五颗星次第亮起，两颗为金色。",
+    "useCases": ["从过程转到评分结论", "把复合评测收束成单屏摘要"],
+    "replaceable": ["结论、强调文案与评分", "顶部步骤标签和字幕"],
+    "preserve": ["先完成收回，再显出中央结论", "星级晚于结论出现，保留实心和灰色两组"]
+  },
+  {
+    "id": "synthesize-to-find-card-flip",
+    "segment": "25-Sound-Selection",
+    "startFrame": 19908,
+    "endFrame": 20142,
+    "posterFrame": 211,
+    "materialIds": ["card-flip", "card-entrance"],
+    "name": "合成翻到找到与提问浮现",
+    "description": "浅色的「合成」卡沿竖轴翻到深色的「找到」，停稳后下方浮出「去哪里找呢？」。",
+    "useCases": ["用一句话翻转讲解思路", "从旧方案切到下一节的问题"],
+    "replaceable": ["卡片正反面、颜色、说明", "问题胶囊和字幕"],
+    "preserve": ["正反面共用同一尺寸和中线", "翻面落稳后再弹出问题"]
   }
 ]

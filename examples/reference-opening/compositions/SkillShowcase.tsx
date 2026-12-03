@@ -1,6 +1,6 @@
 import type {CSSProperties, ReactNode} from 'react';
 import {Img, interpolate, OffthreadVideo, Sequence, staticFile} from 'remotion';
-import {CardEntrance, ContentCollapse} from '../../../packages/animations/src';
+import {CardEntrance, CardFlip, ContentCollapse} from '../../../packages/animations/src';
 import {during, mix} from '../../../packages/animations/src/reference-opening/motion';
 import {effectBriefAsset} from './EffectBriefConversation';
 import {FormatGallery} from './FormatGallery';
@@ -84,10 +84,10 @@ const Window = ({name, frame, style}: {name: keyof typeof clip; frame: number; s
 const Recipe = ({frame}: {frame: number}) => {
   const enter = during(frame, 15523, 15533);
   const flip = during(frame, 15565, 15581);
-  const back = flip >= .5;
-  return <div data-lemo-recipe style={{position: 'absolute', left: 215.8, top: 111.7, width: 368.4, height: 208,
-    opacity: enter, transform: `perspective(710px) scale(${mix(.77, 1, enter)}) rotateY(${(flip - (back ? 1 : 0)) * 180}deg)`}}>
-    {back ? <div style={{...absolute, borderRadius: 7, boxShadow: '0 9px 26px #2b28242b', background: '#fdfdf9',
+  return <CardFlip data-lemo-recipe progress={flip} scale={mix(.77, 1, enter)}
+    style={{position: 'absolute', left: 215.8, top: 111.7, width: 368.4, height: 208, opacity: enter}}
+    front={<Window name="moon" frame={frame} style={absolute}/>}
+    back={<div style={{...absolute, borderRadius: 7, boxShadow: '0 9px 26px #2b28242b', background: '#fdfdf9',
       padding: '23px 27px', color: '#292b32'}}>
       <div style={{font: '800 21px Consolas, monospace', color: '#b9483d'}}>STYLE.md</div>
       <div style={{height: 1.4, background: '#dddcd6', margin: '12px 0 11px'}}/>
@@ -96,8 +96,7 @@ const Recipe = ({frame}: {frame: number}) => {
           <span style={{width: 64}}>{label}</span>
           <span style={{height: 2.5, width: [172, 206, 148, 186][index], background: '#d6d7d2', borderRadius: 2}}/>
         </div>)}
-    </div> : <Window name="moon" frame={frame} style={absolute}/>}
-  </div>;
+    </div>}/>;
 };
 
 export const LemoShowcase = ({frame}: {frame: number}) => {

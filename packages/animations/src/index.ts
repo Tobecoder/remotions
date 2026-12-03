@@ -63,3 +63,5 @@ export {FocusLayer} from './reference-opening/FocusLayer';
 export type {FocusLayerProps} from './reference-opening/FocusLayer';
 export {DiagonalWipe} from './reference-opening/DiagonalWipe';
 export type {DiagonalWipeProps} from './reference-opening/DiagonalWipe';
+export {CardFlip} from './reference-opening/CardFlip';
+export type {CardFlipProps} from './reference-opening/CardFlip';

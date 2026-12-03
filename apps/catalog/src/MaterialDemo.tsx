@@ -3,7 +3,7 @@ import {AudioPulseBadge, BlurredCollage, BranchingPaths, ChapterCardRow, Chapter
 import {pathCardLayout} from '../../../packages/animations/src/reference-opening/continuation-motion';
 import {clamp, during, tiltedPose} from '../../../packages/animations/src/reference-opening/motion';
 import type {MaterialId} from './catalog';
-import {AgentPipeline,TypewriterComparison,TextFlip,CardSpotlight,ProgressRow,FilmstripProgress,UsageMeter,TokenBowl,FileIntoContainer,DocumentWindow,HighlightBox,CollapsingTitle,StampImpact,DiagonalWipe} from '../../../packages/animations/src';
+import {AgentPipeline,TypewriterComparison,TextFlip,CardSpotlight,ProgressRow,FilmstripProgress,UsageMeter,TokenBowl,FileIntoContainer,DocumentWindow,HighlightBox,CollapsingTitle,StampImpact,DiagonalWipe,CardFlip} from '../../../packages/animations/src';
 import {PreparationArtwork} from '../../../packages/animations/src/reference-opening/PreparationArtwork';
 import {PanelScroll,LiveWaveform,LiveTimeline,LiveCaptionLines} from '../../../packages/animations/src/reference-opening/LivePanelContent';
 import {NeuronPreview} from '../../../packages/animations/src/reference-opening/NeuronPreview';
@@ -129,6 +129,14 @@ export const MaterialDemo=({id}:{id:MaterialId})=>{
     case 'file-into-container':content=<FilingDemo time={time}/>;break;
     case 'token-bowl':content=<TokenBowl time={time} startAt={.3} count={20} x={260} y={110} width={280}/>;break;
     case 'document-window':content=<DocumentWindow x={200} y={80} width={400} height={290} title="操作指南" enterProgress={during(time,0,.4)} scrollProgress={during(time,.8,4.4)} scrollDistance={240}><div style={{padding:'12px 24px',fontSize:10,lineHeight:'18px',color:'#484d55'}}><div style={{fontSize:15,fontWeight:700,marginBottom:10}}>把操作步骤整理清楚</div>{Array.from({length:20},(_,i)=><p key={i} style={{margin:'0 0 4px'}}>第 {i+1} 步：准备内容，核对信息，再展示当前要完成的操作。</p>)}</div></DocumentWindow>;break;
+    case 'card-flip': {
+      const face = (text: string, background: string, color: string) => <div style={{display: 'grid', placeItems: 'center',
+        width: '100%', height: '100%', borderRadius: 14, background, color, fontSize: 46, fontWeight: 900,
+        boxShadow: '0 10px 20px #292c3730'}}>{text}</div>;
+      content = <CardFlip progress={during(frame, 28, 60)} style={{position: 'absolute', left: 240, top: 132, width: 320, height: 186}}
+        front={face('合成', '#fffdf6', '#292c37')} back={face('找到', '#292c37', '#fffdf6')}/>;
+      break;
+    }
     case 'diagonal-wipe':content=<DiagonalWipe progress={during(time,.85,2.25)} slant={30}
       style={{position:'absolute',left:126,top:69,width:548,height:312,borderRadius:12,boxShadow:'0 8px 22px #28293826'}}
       from={<div style={{position:'absolute',inset:0,display:'grid',placeItems:'center',background:'#332c86'}}>

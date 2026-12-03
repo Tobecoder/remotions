@@ -65,3 +65,5 @@ export {FocusLayer} from './FocusLayer';
 export type {FocusLayerProps} from './FocusLayer';
 export {DiagonalWipe} from './DiagonalWipe';
 export type {DiagonalWipeProps} from './DiagonalWipe';
+export {CardFlip} from './CardFlip';
+export type {CardFlipProps} from './CardFlip';

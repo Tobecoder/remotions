@@ -10,7 +10,7 @@ const local=(path:string)=>fileURLToPath(new URL(path,repository));
 
 describe('complete example registry',()=>{
   it('links a real material to its original composition, copy settings and usage guide',()=>{
-    expect(materialExamples).toHaveLength(76);
+    expect(materialExamples).toHaveLength(79);
     expect(new Set(materialExamples.map(example=>example.id)).size).toBe(materialExamples.length);
     for(const example of materialExamples){
       expect(example.materialIds.length).toBeGreaterThan(0);
@@ -27,7 +27,7 @@ describe('complete example registry',()=>{
       expect(getExampleUsage(example)).toContain(example.source.exportName);
     }
   });
-  it('covers all twenty-four original segments, with forty-six examples from the first fourteen',()=>{
+  it('covers all twenty-five original segments, with forty-six examples from the first fourteen',()=>{
     const openingSegments=new Set(segments.slice(0,14).map(segment=>segment.id));
     expect(exampleSegments).toEqual(segments.map(segment=>segment.id));
     expect(materialExamples.filter(example=>openingSegments.has(example.segment))).toHaveLength(46);
@@ -50,6 +50,7 @@ describe('complete example registry',()=>{
       'agent-gear-collection',
       'equipment-pick-and-compare','skill-cost-and-folder-breakdown',
       'skill-document-to-methods','code-and-waveform-sound-demo','sound-tools-window-and-tags',
+      'agent-audio-ears-and-evaluation','evaluation-collapse-and-star-rating',
     ]);
     expect(getMaterialExamples('branching-paths').map(example=>example.id)).toEqual(['section-collapse']);
     expect(getMaterialExamples('chapter-heading').map(example=>example.id)).toEqual(['scene-thumbnail','opening-layer-explosion','sound-chapter-layered-deck']);
@@ -67,6 +68,7 @@ describe('complete example registry',()=>{
       'anatomy-blueprint-structure','skill-rain-toolchain-links',
       'equipment-pick-and-compare','motion-and-sound-library-filing',
       'skill-document-to-methods','code-and-waveform-sound-demo','sound-tools-window-and-tags',
+      'agent-audio-ears-and-evaluation','synthesize-to-find-card-flip',
     ]);
     expect(getMaterialExamples('focus-layer').map(example=>example.id)).toEqual(['document-focus-gallery']);
     expect(getMaterialExamples('agent-pipeline').map(example=>example.id)).toEqual(['preparation-cards']);
@@ -93,6 +95,7 @@ describe('complete example registry',()=>{
     }
     expect(getMaterialExamples('rising-curve').map(example=>example.id)).toEqual(['model-capability-rising-curve']);
     expect(getMaterialExamples('diagonal-wipe').map(example=>example.id)).toEqual(['mg-gallery-diagonal-wipes']);
+    expect(getMaterialExamples('card-flip').map(example=>example.id)).toEqual(['lemo-style-board-to-recipe','synthesize-to-find-card-flip']);
   });
   it('ships the example preview and guide used by the material card',()=>{
     for(const example of materialExamples)for(const asset of Object.values(example.preview)){

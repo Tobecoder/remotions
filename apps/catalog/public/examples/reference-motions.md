@@ -1,6 +1,6 @@
-# 参考片第 1–24 段完整动效范例
+# 参考片第 1–25 段完整动效范例
 
-在素材库顶部或素材列表右侧点击「完整范例」，可以按原片段号筛选，也可以按镜头名字和用途搜索。下表列出直接复用原片时间线的 57 个短镜头，其余范例有各自的使用说明。每个预览从当前镜头的第 0 秒开始。
+在素材库顶部或素材列表右侧点击「完整范例」，可以按原片段号筛选，也可以按镜头名字和用途搜索。下表列出直接复用原片时间线的 60 个短镜头，其余范例有各自的使用说明。每个预览从当前镜头的第 0 秒开始。
 
 | 完整范例 | 可替换内容 | 需要沿用的动作 |
 | --- | --- | --- |
@@ -61,10 +61,13 @@
 | 第 24 段 · 音效章节与透视卡叠层 | 在 `SoundChapter` 替换标题、副标题和各透视层内容。 | 章节标题在左，主卡向左上方错位，保留底层和阴影。 |
 | 第 24 段 · 代码与波形接入样片窗 | 在 `SynthDemo` 替换录屏、代码、波形、点评和标题。 | 右窗先开，接着写出代码和波形，再显示点评。退场时整组收进上方第一格「代码合成」。 |
 | 第 24 段 · 音效工具录屏与标签入场 | 在 `SoundTools` 替换录屏、标题与三个标签，在 `SoundSteps` 替换进度槽。 | 先播录屏，再依次显示标签。窗口和标签收进上方第二格「开源工具 · Skill」。 |
+| 第 25 段 · 双耳贴合、轮次计数与归位 | 在 `SoundSelection.tsx` 的 `AgentHearing` 替换角色和两张卡，在 `Evaluation` 替换评测字段和轮次。 | 双卡贴合后才亮边，评测结束时整组收进第三格。 |
+| 第 25 段 · 评测收回与两星结论 | 在 `Verdict` 替换结论文案、强调部分和评分。 | 先完成收回，再显示中央结论，最后出现两颗金星。 |
+| 第 25 段 · 合成翻到找到与提问浮现 | 在 `Decision` 替换卡片两面及问题标签。单用 `CardFlip` 时提供两个 React 内容、进度、方向及可选的透视距离。 | 正反面共用同一张卡及中线，卡片放稳后再弹出问题。 |
 
 ## 使用与导出
 
-`clips.json` 记录每个镜头的 `clipId` 和原片帧区间。默认复用原镜头的内容与动作。第 15–24 段支持用 `captionOverrides` 替换字幕，键为原镜头字幕起始帧。前 14 段收录的镜头可按表中的入口调整原场景内容，也可从素材卡查看关联的通用动作参数。
+`clips.json` 记录每个镜头的 `clipId` 和原片帧区间。默认复用原镜头的内容与动作。第 15–25 段支持用 `captionOverrides` 替换字幕，键为原镜头字幕起始帧。前 14 段收录的镜头可按表中的入口调整原场景内容，也可从素材卡查看关联的通用动作参数。
 
 ```tsx
 import {ReferenceMotionExample} from './examples/component-examples/reference-motions/Example';
@@ -76,7 +79,7 @@ import {ReferenceMotionExample} from './examples/component-examples/reference-mo
 />
 ```
 
-[独立 Remotion 入口](./index.tsx)从案例时间线直接渲染。用以下命令在 Studio 打开这 57 个范例。
+[独立 Remotion 入口](./index.tsx)从案例时间线直接渲染。用以下命令在 Studio 打开这 60 个范例。
 
 ```powershell
 npx remotion studio examples/component-examples/reference-motions/index.tsx --public-dir=examples/reference-opening/public
